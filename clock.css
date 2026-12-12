@@ -1,0 +1,914 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+#container1 {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background-color: rgb(0, 0, 0);
+}
+.earth-model {
+  position: absolute;
+  width: 600px;
+  height: 650px;
+  top: 100px;
+  right: 3%;
+  background-color: transparent;
+  z-index: 1;
+}
+
+.earth-img {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+.logo {
+  position: absolute;
+  width: 400px;
+  padding-left: 100px;
+  /* height: 20px; */
+}
+body {
+  font-family: "Poppins", sans-serif;
+}
+.navbar {
+  width: 100%;
+  height: 70px;
+  /* border: 1px solid black; */
+  display: flex;
+  align-items: center;
+  padding-left: 25%;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.navlinks {
+  gap: 80px;
+  display: flex;
+  /* align-items: center; */
+}
+.navlinks img {
+  width: 25px;
+  height: 25px;
+}
+.navlinks a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: "poppins", sans-serif;
+  color: #9ea1a1;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.navlinks a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #939191;
+  left: 0;
+  bottom: -8px;
+  transition: width 0.3s ease;
+}
+.navlinks a:hover::after {
+  width: 100%;
+}
+.navlinks a:hover,
+.navlinks a:hover img {
+  color: #898b8b;
+  filter: brightness(0) saturate(100%) invert(49%) sepia(98%) saturate(1800%)
+    hue-rotate(175deg);
+}
+.navlinks a img {
+  transition: 0.3s ease;
+}
+/* .hero {
+  background-image: url();
+} */
+.bar {
+  width: 2px;
+  height: 35px;
+  background-color: #8e9091;
+  display: flex;
+  margin-left: 30px;
+}
+.hero {
+  position: absolute;
+  top: 190px;
+  left: 3%;
+  text-align: left;
+  z-index: 2;
+  font-family: "poppins", sans-serif;
+}
+.head1 {
+  color: #ffffff;
+  font-size: 75px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  margin: 0;
+}
+.head2 {
+  color: #00AEEF;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  font-weight: 800;
+  font-size: 75px;
+  margin: 0;
+}
+
+.para1 {
+  /* color: #b2b6b7; */
+  font-size: 30px;
+  font-family: "poppins", sans-serif;
+  font-weight: 400;
+  margin-top: 20px;
+  letter-spacing: 0.3px;
+  color: #C4C4C4;
+}
+.under {
+  width: 90px;
+  height: 3px;
+  display: flex;
+  background-color: #ffffff;
+  margin-top: 10px;
+  border-radius: 10px;
+  
+}
+
+#container2{
+  width: 100%;
+  height:750px;
+  position: relative;
+  overflow: hidden;
+  
+}
+.bg2{
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: 0;
+   top: 0;
+    left: 0;
+    object-fit: cover;
+}
+.head3{
+   color: #ffffff;
+  font-size: 75px;
+  font-weight: 800;
+  font-family: 'poppins',sans-serif;
+ z-index:2;
+ position: absolute;
+
+letter-spacing:3px;
+margin-left: 20%;
+margin-bottom: 5px;
+top: 20px;
+}
+.head3 .h1{
+  color:#00AEEF ;
+}
+/* Analog Clock */
+
+.analog-clock {
+    width: 430px;
+    height: 430px;
+
+    position: absolute;
+    top: 150px;
+    left: 80px;
+
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 10, 30, 0.65);
+    border: 3px solid #00AEEF;
+
+    box-shadow:
+        0 0 10px rgba(0, 174, 239, 0.4),
+        inset 0 0 20px rgba(0, 174, 239, 0.15);
+
+    z-index: 1;
+}
+.clock-face {
+    width: 94%;
+    height: 94%;
+
+    position: relative;
+    border-radius: 50%;
+
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    background: rgba(0, 0, 0, 0.35);
+}
+.number {
+    position: absolute;
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    transform: translate(-50%, -50%);
+}
+.n12 { top: 5%; left: 50%; }
+.n1  { top: 11%; left: 75%; }
+.n2  { top: 25%; left: 89%; }
+.n3  { top: 50%; left: 95%; }
+.n4  { top: 75%; left: 89%; }
+.n5  { top: 89%; left: 75%; }
+.n6  { top: 95%; left: 50%; }
+.n7  { top: 89%; left: 25%; }
+.n8  { top: 75%; left: 11%; }
+.n9  { top: 50%; left: 5%; }
+.n10 { top: 25%; left: 11%; }
+.n11 { top: 11%; left: 25%; }
+
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    border-radius: 10px;
+    z-index: 2;
+}
+.minute-hand {
+    width: 5px;
+    height: 145px;
+    background: #ffffff;
+    margin-left: -2.5px;
+}
+.second-hand {
+    width: 2px;
+    height: 175px;
+    background: #00AEEF;
+    margin-left: -1px;
+}
+.center-dot {
+    width: 17px;
+    height: 17px;
+    background: #00AEEF;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    z-index: 3;
+}
+/* right search box */
+.searchbox{
+  width:400px ;
+  height:30px ;
+  border-radius:10px ;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding:5px 7px 5px 18px ;
+  top: 20px;
+  right: 100px;
+  position: absolute;
+  z-index: 2;
+}
+.searchbox input{
+   flex: 1;
+   height: 100%;
+ border:none;
+ font-size: 15px;
+ background: transparent;
+}
+/*  country information  */
+ .information{
+  width: 400px;
+  height: 150px;
+  /* border: 1px solid #ffffff; */
+  display: flex;
+  position: absolute;
+  z-index: 2;
+  flex-direction: column;
+  gap: 10px;
+  background: transparent;
+  top: 600px;
+  left: 20px;
+  /* padding: 2px 2px 2px 2px; */
+
+ }
+ .information p{
+  font-size: 20px;
+  color: white;
+  font-weight:400;
+  letter-spacing: 0.5px;
+ }
+ .information span {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2b84ea;
+}
+
+
+/* country container */
+
+.country-container{
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap:20px;
+   width: 100%;
+    max-width: 600px;
+    
+}
+
+.country-box{
+  /* width: 190px; */
+  height: 100%;
+  border-radius:25px;
+  /* border: 1px solid #f0e9e9; */
+  box-sizing: border-box;
+  position: relative;
+  z-index:5;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+.country-container{
+  position: relative;
+  z-index: 5;
+  margin-left:55%;
+  margin-top: 14%;
+}
+.country-box img{
+  width:50px ;
+  height:100% ;
+  /* border-radius: 4px; */
+   border-radius: 10px 0 0 10px;
+  object-fit: contain;
+  margin-left:5px;
+}
+.divider{
+  width:1px;
+  height: 60px;
+  /* display: ; */
+  background-color: #ffffff;
+}
+.info{
+   color: #ffffff;
+   padding-left: 20px;
+}
+.info h2{
+   font-size: 29px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+.info p{
+  letter-spacing: 2px;
+ font-weight: 500;
+}
+
+/* media querry  */
+/* ==========================================================
+   DESKTOP FIXES (media query se UPAR rakho)
+   ========================================================== */
+.hour-hand {
+  width: 7px;
+  height: 100px;
+  background: #ffffff;
+  margin-left: -3.5px;
+}
+
+.navbar {
+  position: relative;
+  z-index: 5;
+}
+
+#container2 { height: 800px; }
+
+.searchbox {
+  width: 400px;
+  height: 44px;
+  top: 110px;
+  right: 100px;
+  left: auto;
+}
+
+.searchbox input { outline: none; }
+
+.analog-clock { top: 180px; }
+.information  { top: 640px; }
+
+
+
+
+/* ==========================================================
+   LAPTOP / TABLET  (1000px tak)
+   ========================================================== */
+@media (max-width: 1000px) {
+
+  .logo { width: 300px; padding-left: 40px; }
+
+  .navbar { padding-left: 20%; }
+  .navlinks { gap: 30px; }
+
+  .hero { top: 170px; }
+  .head1, .head2 { font-size: 55px; }
+  .para1 { font-size: 22px; }
+
+  .earth-model {
+    width: 420px;
+    height: 480px;
+    top: 140px;
+  }
+
+  .head3 { font-size: 55px; margin-left: 5%; }
+  .searchbox { left: 5%; top: 90px; }
+
+  .analog-clock { left: 40px; top: 170px; }
+  .information { left: 40px; }
+}
+
+/* COUNTRY CARDS - TABLET */
+@media (max-width: 1000px) {
+
+    .country-container {
+        width: 48%;
+        max-width: 480px;
+        margin-left: 50%;
+        margin-top: 14%;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .country-box {
+        min-height: 110px;
+    }
+
+}
+
+
+/* ==========================================================
+   MOBILE  (700px tak)
+   ========================================================== */
+@media (max-width: 700px) {
+
+  /* ---------- CONTAINER 1 ---------- */
+  #container1 {
+    min-height: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 20px;
+  }
+
+  .logo {
+    position: static;
+    width: 150px;
+    padding: 15px 0 0 0;
+  }
+
+  .navbar {
+    height: auto;
+    width: 100%;
+    padding: 10px;
+    justify-content: center;
+  }
+
+  .navlinks {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 18px;
+  }
+  .navlinks a {
+    font-size: 13px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .navlinks a img { width: 18px; height: 18px; }
+
+  .bar { display: none; }
+
+  .hero {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 20px 15px 0;
+  }
+  .head1, .head2 { font-size: 36px; letter-spacing: 0; }
+  .para1 { font-size: 15px; margin-top: 12px; }
+  .under { margin: 10px auto 0; }
+
+  .earth-model {
+    display: block;
+    position: relative;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-width: 380px;
+    height: 300px;
+    margin: 0 auto;
+  }
+
+  /* ---------- CONTAINER 2 ---------- */
+  #container2 {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 15px;
+    gap: 25px;
+  }
+
+  .head3 {
+    position: static;
+    margin: 0;
+    font-size: 36px;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  .searchbox {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 400px;
+    height: 44px;
+  }
+  .searchbox input { font-size: 16px; }
+
+  .analog-clock {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: min(85vw, 340px);
+    height: min(85vw, 340px);
+  }
+  .number { font-size: 18px; }
+  .hour-hand   { height: 24%; width: 6px; margin-left: -3px; }
+  .minute-hand { height: 35%; width: 4px; margin-left: -2px; }
+  .second-hand { height: 42%; }
+  .center-dot  { width: 14px; height: 14px; }
+
+  .information {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    text-align: center;
+  }
+  .information p { font-size: 16px; }
+  .information span { font-size: 15px; }
+}
+/* COUNTRY CARDS - MOBILE */
+@media (max-width: 700px) {
+
+    .country-container {
+        width: 100%;
+        max-width: 400px;
+        margin: 0;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .country-box {
+        width: 100%;
+        min-height: 110px;
+    }
+
+    .country-box img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .divider {
+        height: 65px;
+    }
+
+    .info {
+        padding-left: 12px;
+    }
+
+    .info h2 {
+        font-size: 24px;
+    }
+
+    .info p {
+        font-size: 13px;
+        letter-spacing: 1.5px;
+    }
+
+}
+
+
+/* ==========================================================
+   CHHOTE PHONE  (400px tak, iPhone SE etc.)
+   ========================================================== */
+@media (max-width: 400px) {
+  .logo { width: 130px; }
+  .navlinks { gap: 10px 14px; }
+  .navlinks a { font-size: 12px; }
+  .head1, .head2 { font-size: 30px; }
+  .para1 { font-size: 13px; }
+  .earth-model { height: 260px; }
+  .head3 { font-size: 28px; }
+  .number { font-size: 15px; }
+}
+/* COUNTRY CARDS - SMALL MOBILE */
+@media (max-width: 400px) {
+
+    .country-container {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .country-box {
+        min-height: 95px;
+        border-radius: 15px;
+    }
+
+    .country-box img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .divider {
+        height: 55px;
+    }
+
+    .info h2 {
+        font-size: 21px;
+    }
+
+    .info p {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+}
+ /* ==========================================
+   TABLET RESPONSIVE DESIGN
+   701px - 1000px
+========================================== */
+
+@media (min-width: 701px) and (max-width: 1000px) {
+
+    /* ==================================
+       CONTAINER 1 - HOMEPAGE
+    ================================== */
+
+    #container1 {
+        min-height: auto;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 35px;
+    }
+
+    /* Logo */
+
+    .logo {
+        position: static;
+        width: 230px;
+        padding: 0;
+        margin-top: 15px;
+    }
+
+    /* Navbar */
+
+    .navbar {
+        width: 100%;
+        height: auto;
+        padding: 15px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navlinks {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px 25px;
+    }
+
+    .navlinks a {
+        font-size: 14px;
+        gap: 7px;
+        white-space: nowrap;
+    }
+
+    .navlinks img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .bar {
+        display: none;
+    }
+
+    /* Hero Section */
+
+    .hero {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        padding: 55px 15px 0;
+    }
+
+    .head1,
+    .head2 {
+        font-size: 48px;
+        letter-spacing: 0;
+    }
+
+    .para1 {
+        font-size: 19px;
+        margin-top: 15px;
+    }
+
+    .under {
+        margin: 12px auto 0;
+    }
+
+    /* Earth Model */
+
+    .earth-model {
+        position: relative;
+        display: block;
+
+        top: 0;
+        right: 0;
+        left: 0;
+
+        width: 100%;
+        max-width: 480px;
+        height: 420px;
+
+        margin: 15px auto 0;
+    }
+
+
+    /* ==================================
+       CONTAINER 2 - WORLD CLOCK
+    ================================== */
+
+    #container2 {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        padding: 35px 20px 50px;
+        gap: 25px;
+    }
+
+    /* Heading */
+
+    .head3 {
+        position: relative;
+        top: 0;
+        margin: 0;
+        font-size: 55px;
+        text-align: center;
+    }
+
+    /* Search Bar */
+
+    .searchbox {
+        position: relative;
+
+        top: 0;
+        left: 0;
+        right: 0;
+
+        width: 100%;
+        max-width: 450px;
+        height: 44px;
+    }
+
+    /* Analog Clock */
+
+    .analog-clock {
+        position: relative;
+
+        top: 0;
+        left: 0;
+
+        width: 360px;
+        height: 360px;
+    }
+
+    .number {
+        font-size: 23px;
+    }
+
+    .hour-hand {
+        height: 24%;
+        width: 6px;
+        margin-left: -3px;
+    }
+
+    .minute-hand {
+        height: 35%;
+        width: 4px;
+        margin-left: -2px;
+    }
+
+    .second-hand {
+        height: 42%;
+    }
+
+    /* Country Information */
+
+    .information {
+        position: relative;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        max-width: 450px;
+        height: auto;
+
+        text-align: center;
+        align-items: center;
+    }
+
+    /* Country Cards */
+
+    .country-container {
+        position: relative;
+
+        width: 100%;
+        max-width: 650px;
+
+        margin: 0 auto;
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .country-box {
+        width: 100%;
+        height: 115px;
+        min-width: 0;
+        border-radius: 18px;
+    }
+
+    .country-box img {
+        width: 50px;
+        height: 60px;
+        flex-shrink: 0;
+    }
+
+    .divider {
+        height: 65px;
+        flex-shrink: 0;
+    }
+
+    .country-box .info {
+        padding-left: 12px;
+        min-width: 0;
+    }
+
+    .country-box .info h2 {
+        font-size: 22px;
+    }
+
+    .country-box .info p {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+}

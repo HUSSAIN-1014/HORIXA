@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horixa</title>
+  <link rel="stylesheet" href="clock.css" />
+  <!-- <link rel="shortcut icon" href="favicon.icon" type="image/x-icon" /> -->
+  <link rel="icon" type="image/png" href="./images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+
+<body>
+  <!-- container -->
+  <div id="container1">
+    <img src="./images/logo.png" alt="Horixa world clock logo" class="logo" />
+
+    <!-- navbar -->
+    <div class="navbar">
+      <div class="navlinks">
+        <a href="#home">
+          <img src="./icons/home.svg" alt="" />
+          Home
+        </a>
+        <a href="#container2">
+          <img src="./icons/world.svg" alt="" />
+          World Clock
+        </a>
+        <a href="#">
+          <img src="./icons/countrie.svg" alt="" />
+          Countries
+        </a>
+        <a href="#">
+          <img src="./icons/about.svg" alt="" />
+          About
+        </a>
+      </div>
+      <div class="bar"></div>
+    </div>
+    <!-- navbar yahan band hota hai -->
+
+    <!-- hero section (navbar ke BAHAR) -->
+    <div class="hero" id="home">
+      <h1 class="head1">TIME CONNECTS</h1>
+      <h1 class="head2">THE WORLD</h1>
+      <p class="para1">DISCOVER TIME AROUND THE WORLD.</p>
+      <div class="under"></div>
+    </div>
+
+    <!-- earth model (navbar ke BAHAR) -->
+    <model-viewer class="earth-model" src="./models/earth.glb" camera-controls auto-rotate auto-rotate-delay="0"
+      rotation-per-second="10deg" camera-orbit="0deg 75deg 450%" field-of-view="45deg" disable-zoom
+      interaction-prompt="none" shadow-intensity="0" exposure="1"></model-viewer>
+  </div>
+
+
+  </div>
+  </div>
+
+  <!-- container2 -->
+
+  <div id="container2">
+    <img src="./images/bg21.png" alt="" class="bg2" />
+    <!-- heading -->
+    <h1 class="head3">WORLD <span class="h1">CLOCK </span></h1>
+
+    <!-- left clock -->
+    <div class="analog-clock">
+      <div class="clock-face">
+        <!-- Clock Numbers -->
+        <span class="number n1">1</span>
+        <span class="number n2">2</span>
+        <span class="number n3">3</span>
+        <span class="number n4">4</span>
+        <span class="number n5">5</span>
+        <span class="number n6">6</span>
+        <span class="number n7">7</span>
+        <span class="number n8">8</span>
+        <span class="number n9">9</span>
+        <span class="number n10">10</span>
+        <span class="number n11">11</span>
+        <span class="number n12">12</span>
+
+        <!-- Clock Hands -->
+        <div class="hand hour-hand"></div>
+        <div class="hand minute-hand"></div>
+        <div class="hand second-hand"></div>
+
+        <!-- Center Dot -->
+        <div class="center-dot"></div>
+      </div>
+    </div>
+    <!-- searchbar -->
+    <div class="searchbox">
+      <input type="text" placeholder="search city or country...." />
+    </div>
+    <!-- Country Information -->
+    <div class="information">
+      <p class="info">City = <span id="city">Loading...</span></p>
+
+      <p class="info">Country = <span id="country">Loading...</span></p>
+
+      <p class="info1">Time Zone = <span id="timezone">Loading...</span></p>
+    </div>
+
+    <!--  country time  -->
+    <div class="country-container">
+      <!-- india -->
+      <div class="country-box">
+         <img src="https://flagcdn.com/w80/in.png" alt="India Flag">
+
+         <div class="divider"></div>
+         <div class=" info">
+          <h2>11:45 PM </h2>
+          <p>INDIA</p>
+          <p>SAT 12 DEC</p>
+         </div>
+      </div>
+
+      <!-- japan -->
+      <div class="country-box">
+                <img src="https://flagcdn.com/w80/jp.png" alt="">
+                <div class="divider"></div>
+         <div class=" info">
+          <h2>11:45 PM </h2>
+          <p>JAPAN</p>
+           <p>SAT 12 DEC</p>
+         </div>
+      </div>
+
+      <!-- uk -->
+      <div class="country-box">
+ <img src="https://flagcdn.com/w80/gb.png" alt="">
+ <div class="divider"></div>
+         <div class=" info">
+          <h2>11:45 PM </h2>
+          <p>UNITED KINGDOM</p>
+           <p>SAT 12 DEC</p>
+         </div>
+      </div>
+
+      <!-- USA -->
+      <div class="country-box">
+<img src="https://flagcdn.com/w80/us.png" alt="">
+<div class="divider"></div>
+         <div class=" info">
+          <h2>11:45 PM </h2>
+          <p>UNITED STATES</p>
+           <p>SAT 12 DEC</p>
+         </div>
+      </div>
+
+      <!-- Saudi  -->
+      <div class="country-box">
+<img src="https://flagcdn.com/w80/sa.png" alt="">
+<div class="divider"></div>
+         <div class=" info">
+          <h2>11:45 PM </h2>
+          <p>SAUDI ARABIA</p>
+           <p>SAT 12 DEC</p>
+         </div>
+      </div>
+
+      <!-- UAE -->
+      <div class="country-box">
+<img src="https://flagcdn.com/w80/ae.png" alt="UAE Flag">
+<div class="divider"></div>
+         <div class=" info">
+          <h2>11:45 PM </h2>
+          <p>UAE</p>
+           <p>SAT 12 DEC</p>
+         </div>
+      </div>
+
+
+
+    </div>
+  </div>
+</body>
+
+</html>
+-
