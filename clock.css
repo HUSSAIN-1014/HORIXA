@@ -396,20 +396,244 @@ top: 20px;
   z-index: 5;
 }
 
-#container2 { height: 800px; }
-
-.searchbox {
-  width: 400px;
-  height: 44px;
-  top: 110px;
-  right: 100px;
-  left: auto;
+#container2 {
+  height: 860px;
 }
 
-.searchbox input { outline: none; }
+.analog-clock {
+  width: 410px;
+  height: 410px;
+  top: 155px;
+  left: 80px;
+}
 
-.analog-clock { top: 180px; }
-.information  { top: 640px; }
+/* Professional, cozy Digital Clock readout */
+.digital-clock {
+  position: absolute;
+  top: 590px;
+  left: 80px;
+  width: 410px;
+  padding: 18px 26px 16px;
+  border-radius: 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 24, 42, 0.72) 0%,
+    rgba(7, 13, 25, 0.82) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  z-index: 3;
+}
+
+.digital-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.digital-hm {
+  font-size: clamp(32px, 3.2vw, 44px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: #f4f7fb;
+  font-variant-numeric: tabular-nums;
+}
+
+.digital-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.digital-ampm {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  color: #6bc6eb;
+  line-height: 1;
+}
+
+.digital-sec {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: rgba(244, 247, 251, 0.65);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.digital-date {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2.6px;
+  color: rgba(210, 222, 236, 0.68);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Bottom-left corner metadata readout (Desktop) */
+.information {
+  position: absolute;
+  top: auto;
+  bottom: 28px;
+  left: 34px;
+  width: auto;
+  max-width: 460px;
+  height: auto;
+  padding: 12px 18px;
+  border-left: 2px solid rgba(0, 174, 239, 0.6);
+  background: linear-gradient(
+    90deg,
+    rgba(10, 18, 34, 0.55) 0%,
+    rgba(10, 18, 34, 0) 100%
+  );
+  border-radius: 0 10px 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 3;
+}
+
+.information p {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(226, 234, 244, 0.72);
+  letter-spacing: 0.6px;
+  padding-left: 0;
+}
+
+.information .sep {
+  color: rgba(255, 255, 255, 0.35);
+  font-weight: 400;
+  margin: 0 4px;
+}
+
+.information span {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f4f7fb;
+}
+
+/* Searchbar & suggestions dropdown */
+.searchbox {
+  width: 400px;
+  height: 46px;
+  top: 108px;
+  right: 80px;
+  left: auto;
+  z-index: 10;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.searchbox input {
+  outline: none;
+  color: #101828;
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  max-height: 250px;
+  overflow-y: auto;
+  background: rgba(12, 20, 36, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  z-index: 20;
+}
+
+.search-result-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #f4f7fb;
+  text-align: left;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.2s ease;
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-item:hover,
+.search-result-item:focus-visible {
+  background: rgba(0, 174, 239, 0.16);
+  outline: none;
+}
+
+.search-result-sub {
+  font-size: 11.5px;
+  color: rgba(210, 222, 236, 0.62);
+  white-space: nowrap;
+}
+
+.search-empty {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: rgba(210, 222, 236, 0.62);
+}
+
+/* Desktop right-side country cards positioning */
+.country-container {
+  position: absolute;
+  top: 195px;
+  right: 80px;
+  margin: 0;
+  width: min(580px, calc(100% - 560px));
+  max-width: 600px;
+}
+
+.country-box {
+  cursor: pointer;
+  padding: 14px 12px;
+  min-height: 116px;
+}
+
+.country-box:hover {
+  border-color: rgba(0, 174, 239, 0.55);
+  background: rgba(14, 28, 52, 0.35);
+  transform: translateY(-2px);
+}
+
+.country-box.active {
+  border-color: rgba(0, 174, 239, 0.85);
+  background: rgba(0, 174, 239, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 174, 239, 0.18);
+}
+
+.country-box .info h2 {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 
 
 
@@ -553,7 +777,7 @@ top: 20px;
     right: 0;
     width: 100%;
     max-width: 400px;
-    height: 44px;
+    height: 46px;
   }
   .searchbox input { font-size: 16px; }
 
@@ -561,31 +785,57 @@ top: 20px;
     position: relative;
     top: 0;
     left: 0;
-    width: min(85vw, 340px);
-    height: min(85vw, 340px);
+    width: min(74vw, 290px);
+    height: min(74vw, 290px);
   }
-  .number { font-size: 18px; }
+  .number { font-size: 16px; }
   .hour-hand   { height: 24%; width: 6px; margin-left: -3px; }
   .minute-hand { height: 35%; width: 4px; margin-left: -2px; }
   .second-hand { height: 42%; }
-  .center-dot  { width: 14px; height: 14px; }
+  .center-dot  { width: 13px; height: 13px; }
+
+  .digital-clock {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 340px;
+    padding: 15px 18px 13px;
+  }
+  .digital-hm {
+    font-size: clamp(28px, 8.5vw, 38px);
+    letter-spacing: 1.5px;
+  }
+  .digital-sec { font-size: 15px; }
+  .digital-ampm { font-size: 10.5px; }
+  .digital-date { font-size: 11px; letter-spacing: 2px; }
 
   .information {
     position: relative;
-    top: 0;
-    left: 0;
+    top: auto;
+    bottom: auto;
+    left: auto;
     width: 100%;
-    max-width: 400px;
+    max-width: 340px;
     height: auto;
     text-align: center;
+    align-items: center;
+    border-left: none;
+    border-top: 1px solid rgba(0, 174, 239, 0.45);
+    border-radius: 10px;
+    background: rgba(10, 18, 34, 0.45);
+    padding: 12px 16px;
   }
-  .information p { font-size: 16px; }
-  .information span { font-size: 15px; }
+  .information p { font-size: 13px; }
+  .information span { font-size: 13px; }
 }
 /* COUNTRY CARDS - MOBILE */
 @media (max-width: 700px) {
 
     .country-container {
+        position: relative;
+        top: auto;
+        right: auto;
         width: 100%;
         max-width: 400px;
         margin: 0;
@@ -634,7 +884,11 @@ top: 20px;
   .para1 { font-size: 13px; }
   .earth-model { height: 260px; }
   .head3 { font-size: 28px; }
-  .number { font-size: 15px; }
+  .number { font-size: 14px; }
+  .digital-clock { padding: 13px 14px 11px; }
+  .digital-hm { font-size: 28px; letter-spacing: 1px; }
+  .digital-sec { font-size: 14px; }
+  .digital-date { font-size: 10.5px; letter-spacing: 1.6px; }
 }
 /* COUNTRY CARDS - SMALL MOBILE */
 @media (max-width: 400px) {
@@ -848,26 +1102,48 @@ top: 20px;
         height: 42%;
     }
 
+    /* Digital Clock */
+
+    .digital-clock {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        max-width: 380px;
+        padding: 17px 22px 15px;
+    }
+
+    .digital-hm {
+        font-size: 38px;
+    }
+
     /* Country Information */
 
     .information {
         position: relative;
-
-        top: 0;
-        left: 0;
+        top: auto;
+        bottom: auto;
+        left: auto;
 
         width: 100%;
-        max-width: 450px;
+        max-width: 420px;
         height: auto;
 
         text-align: center;
         align-items: center;
+        border-left: none;
+        border-top: 1px solid rgba(0, 174, 239, 0.45);
+        border-radius: 10px;
+        background: rgba(10, 18, 34, 0.45);
+        padding: 12px 18px;
     }
 
     /* Country Cards */
 
     .country-container {
         position: relative;
+        top: auto;
+        right: auto;
 
         width: 100%;
         max-width: 650px;
