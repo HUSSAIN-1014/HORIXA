@@ -18,8 +18,7 @@ const CITIES = [
   { city: "Amman", country: "Jordan", tz: "Asia/Amman", code: "jo", region: "West Asia", keys: "middle east jordan levant" },
   { city: "Beirut", country: "Lebanon", tz: "Asia/Beirut", code: "lb", region: "West Asia", keys: "middle east lebanon levant" },
   { city: "Damascus", country: "Syria", tz: "Asia/Damascus", code: "sy", region: "West Asia", keys: "middle east syria aleppo levant" },
-  { city: "Gaza", country: "Palestine", tz: "Asia/Gaza", code: "ps", region: "West Asia", keys: "middle east palestine ramallah jerusalem levant" },
-  { city: "Jerusalem", country: "Israel", tz: "Asia/Jerusalem", code: "il", region: "West Asia", keys: "middle east israel tel aviv haifa" },
+  { city: "Ramallah", country: "Palestine", tz: "Asia/Gaza", code: "ps", region: "West Asia", keys: "middle east palestine ramallah gaza jerusalem levant" },
   { city: "Istanbul", country: "Turkey", tz: "Europe/Istanbul", code: "tr", region: "West Asia", keys: "middle east turkey turkiye ankara izmir trt" },
   { city: "Nicosia", country: "Cyprus", tz: "Asia/Nicosia", code: "cy", region: "West Asia", keys: "middle east cyprus limassol" },
   { city: "Tbilisi", country: "Georgia", tz: "Asia/Tbilisi", code: "ge", region: "West Asia", keys: "caucasus georgia batumi" },
@@ -153,39 +152,69 @@ function getInitialLocation() {
 
 let selectedLocation = getInitialLocation();
 
+// Text normalization helper (case- and accent-insensitive)
+function normalizeText(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+// Cached Intl.DateTimeFormat instances & timezone validity map
+const safeTzCache = new Map();
+const fullFormatterCache = new Map();
+const h24FormatterCache = new Map();
+const offsetFormatterCache = new Map();
+
+function resolveTimeZone(timeZone) {
+  if (safeTzCache.has(timeZone)) return safeTzCache.get(timeZone);
+  let info = { safeTz: timeZone, isFallback: false };
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone });
+  } catch {
+    info = { safeTz: "UTC", isFallback: true };
+  }
+  safeTzCache.set(timeZone, info);
+  return info;
+}
+
 // Extract exact hour/minute/second/period/date parts for any timezone
 function getTimeParts(date, timeZone) {
-  let safeTz = timeZone;
-  try {
-    new Intl.DateTimeFormat("en-US", { timeZone: safeTz }).format(date);
-  } catch {
-    safeTz = "UTC";
-  }
+  const { safeTz } = resolveTimeZone(timeZone);
 
-  const formatter = new Intl.DateTimeFormat("en-US", {
-    timeZone: safeTz,
-    hour12: true,
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    weekday: "short",
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
+  let formatter = fullFormatterCache.get(safeTz);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone: safeTz,
+      hour12: true,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      weekday: "short",
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+    fullFormatterCache.set(safeTz, formatter);
+  }
 
   const map = {};
   for (const part of formatter.formatToParts(date)) {
     if (part.type !== "literal") map[part.type] = part.value;
   }
 
-  const h24Formatter = new Intl.DateTimeFormat("en-GB", {
-    timeZone: safeTz,
-    hour12: false,
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  });
+  let h24Formatter = h24FormatterCache.get(safeTz);
+  if (!h24Formatter) {
+    h24Formatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone: safeTz,
+      hour12: false,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+    h24FormatterCache.set(safeTz, h24Formatter);
+  }
+
   const h24Map = {};
   for (const part of h24Formatter.formatToParts(date)) {
     if (part.type !== "literal") h24Map[part.type] = part.value;
@@ -212,12 +241,17 @@ function getTimeParts(date, timeZone) {
 
 // Get short UTC offset label (e.g., GMT+5:30)
 function getUtcOffset(date, timeZone) {
+  const { safeTz } = resolveTimeZone(timeZone);
   try {
-    const parts = new Intl.DateTimeFormat("en-US", {
-      timeZone,
-      timeZoneName: "shortOffset",
-    }).formatToParts(date);
-    const tzPart = parts.find((p) => p.type === "timeZoneName");
+    let formatter = offsetFormatterCache.get(safeTz);
+    if (!formatter) {
+      formatter = new Intl.DateTimeFormat("en-US", {
+        timeZone: safeTz,
+        timeZoneName: "shortOffset",
+      });
+      offsetFormatterCache.set(safeTz, formatter);
+    }
+    const tzPart = formatter.formatToParts(date).find((p) => p.type === "timeZoneName");
     return tzPart ? tzPart.value : "";
   } catch {
     return "";
@@ -227,11 +261,13 @@ function getUtcOffset(date, timeZone) {
 // Update active highlight on the 6 featured country cards & Countries section cards
 function updateActiveCard() {
   countryCards.forEach((card) => {
-    const isMatch = card.dataset.tz === selectedLocation.tz;
+    const isMatch =
+      card.dataset.tz === selectedLocation.tz &&
+      card.dataset.country === selectedLocation.country;
     card.classList.toggle("active", isMatch);
   });
 
-  if (typeof countriesGrid !== "undefined" && countriesGrid) {
+  if (countriesGrid) {
     countriesGrid.querySelectorAll(".all-country-card").forEach((card) => {
       const isMatch =
         card.dataset.tz === selectedLocation.tz &&
@@ -243,12 +279,19 @@ function updateActiveCard() {
 
 // Update location metadata in the bottom-left corner
 function updateLocationInfo(now) {
-  const offset = getUtcOffset(now, selectedLocation.tz);
+  const { safeTz, isFallback } = resolveTimeZone(selectedLocation.tz);
+  const offset = getUtcOffset(now, safeTz);
   cityEl.textContent = selectedLocation.city;
   countryEl.textContent = selectedLocation.country;
-  timezoneEl.textContent = offset
-    ? `${selectedLocation.tz} (${offset})`
-    : selectedLocation.tz;
+  if (isFallback) {
+    timezoneEl.textContent = offset
+      ? `${safeTz} (${offset}) · fallback from ${selectedLocation.tz}`
+      : `${safeTz} · fallback from ${selectedLocation.tz}`;
+  } else {
+    timezoneEl.textContent = offset
+      ? `${selectedLocation.tz} (${offset})`
+      : selectedLocation.tz;
+  }
   updateActiveCard();
 }
 
@@ -321,6 +364,10 @@ countryCards.forEach((card) => {
       country: card.dataset.country,
       tz: card.dataset.tz,
     });
+    if (searchInput && searchInput.value) {
+      searchInput.value = "";
+      syncClearButton();
+    }
   };
   card.addEventListener("click", activate);
   card.addEventListener("keydown", (e) => {
@@ -339,7 +386,7 @@ function syncClearButton() {
 
 // Filter cities by search query and active region chip
 function getFilteredCities(query, regionFilter) {
-  const q = query.trim().toLowerCase();
+  const q = normalizeText(query.trim());
 
   let pool = CITIES;
   if (regionFilter !== "all") {
@@ -362,20 +409,21 @@ function getFilteredCities(query, regionFilter) {
     return pool.filter((item) => item.region === "Gulf");
   }
 
-  // Match city, country, timezone, region, or aliases
+  // Match city, country, "city, country", timezone city segment, region, or aliases
   const scored = [];
   for (const item of pool) {
-    const cityL = item.city.toLowerCase();
-    const countryL = item.country.toLowerCase();
-    const regionL = item.region.toLowerCase();
-    const tzL = item.tz.toLowerCase();
-    const keysL = item.keys.toLowerCase();
+    const cityL = normalizeText(item.city);
+    const countryL = normalizeText(item.country);
+    const cityCountryL = `${cityL}, ${countryL}`;
+    const regionL = normalizeText(item.region);
+    const tzCityL = normalizeText(item.tz.split("/").slice(1).join(" ").replace(/_/g, " "));
+    const keysL = normalizeText(item.keys);
 
     let score = -1;
-    if (cityL === q || countryL === q) score = 0;
-    else if (countryL.startsWith(q) || cityL.startsWith(q)) score = 1;
+    if (cityL === q || countryL === q || cityCountryL === q) score = 0;
+    else if (countryL.startsWith(q) || cityL.startsWith(q) || cityCountryL.startsWith(q)) score = 1;
     else if (cityL.includes(q) || countryL.includes(q)) score = 2;
-    else if (regionL.includes(q) || tzL.includes(q)) score = 3;
+    else if (regionL.includes(q) || tzCityL.includes(q)) score = 3;
     else if (keysL.includes(q)) score = 4;
 
     if (score >= 0) scored.push({ item, score });
@@ -388,6 +436,10 @@ function getFilteredCities(query, regionFilter) {
 function hideResults() {
   dropdownOpen = false;
   highlightedIndex = -1;
+  if (searchInput) {
+    searchInput.setAttribute("aria-expanded", "false");
+    searchInput.removeAttribute("aria-activedescendant");
+  }
   if (searchResults) {
     searchResults.hidden = true;
     searchResults.innerHTML = "";
@@ -397,11 +449,20 @@ function hideResults() {
 function updateHighlight() {
   if (!searchResults) return;
   const rows = searchResults.querySelectorAll(".search-result-item");
+  let activeId = "";
   rows.forEach((row, idx) => {
     const active = idx === highlightedIndex;
     row.classList.toggle("is-highlighted", active);
-    if (active) row.scrollIntoView({ block: "nearest" });
+    row.setAttribute("aria-selected", String(active));
+    if (active) {
+      activeId = row.id;
+      row.scrollIntoView({ block: "nearest" });
+    }
   });
+  if (searchInput) {
+    if (activeId) searchInput.setAttribute("aria-activedescendant", activeId);
+    else searchInput.removeAttribute("aria-activedescendant");
+  }
 }
 
 function selectCity(item) {
@@ -418,6 +479,8 @@ function renderResults() {
   currentMatches = getFilteredCities(query, activeFilter);
   highlightedIndex = -1;
   dropdownOpen = true;
+  searchInput.setAttribute("aria-expanded", "true");
+  searchInput.removeAttribute("aria-activedescendant");
 
   searchResults.innerHTML = "";
 
@@ -430,7 +493,8 @@ function renderResults() {
     btn.className = `search-chip${activeFilter === chip.id ? " active" : ""}`;
     btn.textContent = chip.label;
     btn.addEventListener("mousedown", (e) => e.preventDefault());
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
       activeFilter = chip.id;
       renderResults();
       searchInput.focus();
@@ -466,11 +530,13 @@ function renderResults() {
     list.appendChild(empty);
   } else {
     const now = new Date();
-    currentMatches.forEach((item) => {
+    currentMatches.forEach((item, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
+      btn.id = `search-opt-${idx}`;
       btn.className = "search-result-item";
-      btn.role = "option";
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-selected", "false");
       btn.dataset.tz = item.tz;
 
       const left = document.createElement("div");
@@ -569,8 +635,17 @@ if (searchClear) {
 }
 
 document.addEventListener("click", (e) => {
+  if (!e.target.isConnected) return;
   if (!e.target.closest(".searchbox")) {
     hideResults();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && dropdownOpen) {
+    const wasInsideResults = searchResults && searchResults.contains(document.activeElement);
+    hideResults();
+    if (wasInsideResults && searchInput) searchInput.focus();
   }
 });
 
@@ -657,7 +732,7 @@ function buildCountriesList() {
         code: item.code,
         region: item.region,
         multiTz: Boolean(meta.multiTz),
-        keys: item.keys || "",
+        keys: `${item.city} ${item.keys || ""}`.trim(),
       });
     } else {
       const existing = byCountry.get(item.country);
@@ -679,15 +754,15 @@ const countriesSection = document.getElementById("countries");
 const worldClockSection = document.getElementById("container2");
 
 function filterCountries(query) {
-  const q = query.trim().toLowerCase();
+  const q = normalizeText(query.trim());
   if (!q) return COUNTRIES_LIST;
   return COUNTRIES_LIST.filter(
     (item) =>
-      item.country.toLowerCase().includes(q) ||
-      item.capital.toLowerCase().includes(q) ||
-      item.region.toLowerCase().includes(q) ||
-      item.tz.toLowerCase().includes(q) ||
-      item.keys.toLowerCase().includes(q)
+      normalizeText(item.country).includes(q) ||
+      normalizeText(item.capital).includes(q) ||
+      normalizeText(item.region).includes(q) ||
+      normalizeText(item.tz.replace(/_/g, " ")).includes(q) ||
+      normalizeText(item.keys).includes(q)
   );
 }
 
@@ -804,6 +879,10 @@ function renderCountriesSection() {
         country: item.country,
         tz: item.tz,
       });
+      if (searchInput && searchInput.value) {
+        searchInput.value = "";
+        syncClearButton();
+      }
       if (worldClockSection) {
         worldClockSection.scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -836,6 +915,18 @@ document.querySelectorAll('a[href="#countries"]').forEach((link) => {
       e.preventDefault();
       countriesSection.scrollIntoView({ behavior: "smooth", block: "start" });
       history.replaceState(null, "", "#countries");
+    }
+  });
+});
+
+// Smooth scroll for About nav link
+const aboutSection = document.getElementById("about");
+document.querySelectorAll('a[href="#about"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    if (aboutSection) {
+      e.preventDefault();
+      aboutSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", "#about");
     }
   });
 });

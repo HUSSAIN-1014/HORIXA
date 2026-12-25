@@ -4,74 +4,70 @@
   margin: 0;
 }
 
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+/* ==========================================================
+   CONTAINER 1 - HERO SECTION (DESKTOP)
+   ========================================================== */
 #container1 {
   width: 100%;
   min-height: 100vh;
   position: relative;
+  overflow: hidden;
   background-color: rgb(0, 0, 0);
 }
-.earth-model {
-  position: absolute;
-  width: 600px;
-  height: 650px;
-  top: 100px;
-  right: 3%;
-  background-color: transparent;
-  z-index: 1;
-}
 
-.earth-img {
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  left: 0;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-  object-position: center;
-}
 .logo {
   position: absolute;
-  width: 400px;
-  padding-left: 100px;
-  /* height: 20px; */
+  top: 0;
+  left: 0;
+  width: clamp(230px, 26vw, 400px);
+  padding-left: clamp(28px, 6vw, 100px);
+  z-index: 6;
 }
-body {
-  font-family: "Poppins", sans-serif;
-}
+
 .navbar {
   width: 100%;
   height: 70px;
-  /* border: 1px solid black; */
   display: flex;
   align-items: center;
-  padding-left: 25%;
+  padding-left: clamp(230px, 24vw, 340px);
+  padding-right: 24px;
   justify-content: center;
   position: relative;
-  z-index: 1;
+  z-index: 5;
 }
+
+.hamburger-btn {
+  display: none;
+}
+
 .navlinks {
-  gap: 80px;
+  gap: clamp(24px, 4.5vw, 80px);
   display: flex;
-  /* align-items: center; */
 }
+
 .navlinks img {
   width: 25px;
   height: 25px;
+  transition: filter 0.3s ease;
 }
+
 .navlinks a {
   display: flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  font-family: "poppins", sans-serif;
+  font-family: "Poppins", sans-serif;
   color: #9ea1a1;
   font-weight: 500;
+  white-space: nowrap;
   position: relative;
   transition: color 0.3s ease;
 }
+
 .navlinks a::after {
   content: "";
   position: absolute;
@@ -82,62 +78,66 @@ body {
   bottom: -8px;
   transition: width 0.3s ease;
 }
+
 .navlinks a:hover::after {
   width: 100%;
 }
-.navlinks a:hover,
+
+.navlinks a:hover {
+  color: #00AEEF;
+}
+
 .navlinks a:hover img {
-  color: #898b8b;
   filter: brightness(0) saturate(100%) invert(49%) sepia(98%) saturate(1800%)
     hue-rotate(175deg);
 }
-.navlinks a img {
-  transition: 0.3s ease;
-}
-/* .hero {
-  background-image: url();
-} */
+
 .bar {
   width: 2px;
   height: 35px;
   background-color: #8e9091;
   display: flex;
   margin-left: 30px;
+  flex-shrink: 0;
 }
+
 .hero {
   position: absolute;
-  top: 190px;
+  top: clamp(150px, 22vh, 190px);
   left: 3%;
+  max-width: 50vw;
   text-align: left;
   z-index: 2;
-  font-family: "poppins", sans-serif;
+  font-family: "Poppins", sans-serif;
 }
+
 .head1 {
   color: #ffffff;
-  font-size: 75px;
+  font-size: clamp(46px, 5.2vw, 75px);
   font-weight: 800;
   letter-spacing: 1px;
   line-height: 1.1;
   margin: 0;
 }
+
 .head2 {
   color: #00AEEF;
   letter-spacing: 1px;
   line-height: 1.1;
   font-weight: 800;
-  font-size: 75px;
+  font-size: clamp(46px, 5.2vw, 75px);
   margin: 0;
 }
 
 .para1 {
-  /* color: #b2b6b7; */
-  font-size: 30px;
-  font-family: "poppins", sans-serif;
+  font-size: clamp(18px, 2vw, 30px);
+  font-family: "Poppins", sans-serif;
   font-weight: 400;
   margin-top: 20px;
   letter-spacing: 0.3px;
   color: #C4C4C4;
 }
+
 .under {
   width: 90px;
   height: 3px;
@@ -145,83 +145,92 @@ body {
   background-color: #ffffff;
   margin-top: 10px;
   border-radius: 10px;
-  
 }
 
-#container2{
+.earth-model {
+  position: absolute;
+  width: min(560px, 44vw);
+  height: min(600px, calc(100vh - 110px));
+  top: 96px;
+  right: 2.5%;
+  background-color: transparent;
+  z-index: 1;
+}
+
+/* ==========================================================
+   CONTAINER 2 - WORLD CLOCK (DESKTOP)
+   ========================================================== */
+#container2 {
   width: 100%;
-  height:750px;
+  height: 860px;
   position: relative;
   overflow: hidden;
-  
 }
-.bg2{
+
+.bg2 {
   width: 100%;
   height: 100%;
   position: absolute;
   z-index: 0;
-   top: 0;
-    left: 0;
-    object-fit: cover;
+  top: 0;
+  left: 0;
+  object-fit: cover;
 }
-.head3{
-   color: #ffffff;
+
+.head3 {
+  color: #ffffff;
   font-size: 75px;
   font-weight: 800;
-  font-family: 'poppins',sans-serif;
- z-index:2;
- position: absolute;
+  font-family: "Poppins", sans-serif;
+  z-index: 2;
+  position: absolute;
+  letter-spacing: 3px;
+  margin-left: 20%;
+  margin-bottom: 5px;
+  top: 20px;
+}
 
-letter-spacing:3px;
-margin-left: 20%;
-margin-bottom: 5px;
-top: 20px;
+.head3 .h1 {
+  color: #00AEEF;
 }
-.head3 .h1{
-  color:#00AEEF ;
-}
+
 /* Analog Clock */
-
 .analog-clock {
-    width: 430px;
-    height: 430px;
-
-    position: absolute;
-    top: 150px;
-    left: 80px;
-
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background: rgba(0, 10, 30, 0.65);
-    border: 3px solid #00AEEF;
-
-    box-shadow:
-        0 0 10px rgba(0, 174, 239, 0.4),
-        inset 0 0 20px rgba(0, 174, 239, 0.15);
-
-    z-index: 1;
+  width: 410px;
+  height: 410px;
+  position: absolute;
+  top: 155px;
+  left: 80px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 10, 30, 0.65);
+  border: 3px solid #00AEEF;
+  box-shadow:
+    0 0 10px rgba(0, 174, 239, 0.4),
+    inset 0 0 20px rgba(0, 174, 239, 0.15);
+  z-index: 1;
 }
+
 .clock-face {
-    width: 94%;
-    height: 94%;
-
-    position: relative;
-    border-radius: 50%;
-
-    border: 2px solid rgba(255, 255, 255, 0.5);
-    background: rgba(0, 0, 0, 0.35);
+  width: 94%;
+  height: 94%;
+  position: relative;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.35);
 }
+
 .number {
-    position: absolute;
-    color: #ffffff;
-    font-size: 27px;
-    font-weight: 600;
-    font-family: 'Poppins', sans-serif;
-    transform: translate(-50%, -50%);
+  position: absolute;
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  transform: translate(-50%, -50%);
 }
+
 .n12 { top: 5%; left: 50%; }
 .n1  { top: 11%; left: 75%; }
 .n2  { top: 25%; left: 89%; }
@@ -236,154 +245,14 @@ top: 20px;
 .n11 { top: 11%; left: 25%; }
 
 .hand {
-    position: absolute;
-    bottom: 50%;
-    left: 50%;
-    transform-origin: bottom center;
-    border-radius: 10px;
-    z-index: 2;
-}
-.minute-hand {
-    width: 5px;
-    height: 145px;
-    background: #ffffff;
-    margin-left: -2.5px;
-}
-.second-hand {
-    width: 2px;
-    height: 175px;
-    background: #00AEEF;
-    margin-left: -1px;
-}
-.center-dot {
-    width: 17px;
-    height: 17px;
-    background: #00AEEF;
-    border: 3px solid #ffffff;
-    border-radius: 50%;
-
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-
-    z-index: 3;
-}
-/* right search box */
-.searchbox{
-  width:400px ;
-  height:30px ;
-  border-radius:10px ;
-  display: flex;
-  align-items: center;
-  background: #ffffff;
-  padding:5px 7px 5px 18px ;
-  top: 20px;
-  right: 100px;
   position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  border-radius: 10px;
   z-index: 2;
 }
-.searchbox input{
-   flex: 1;
-   height: 100%;
- border:none;
- font-size: 15px;
- background: transparent;
-}
-/*  country information  */
- .information{
-  width: 400px;
-  height: 150px;
-  /* border: 1px solid #ffffff; */
-  display: flex;
-  position: absolute;
-  z-index: 2;
-  flex-direction: column;
-  gap: 10px;
-  background: transparent;
-  top: 600px;
-  left: 20px;
-  /* padding: 2px 2px 2px 2px; */
 
- }
- .information p{
-  font-size: 20px;
-  color: white;
-  font-weight:400;
-  letter-spacing: 0.5px;
- }
- .information span {
-    font-size: 15px;
-    font-weight: 600;
-    color: #2b84ea;
-}
-
-
-/* country container */
-
-.country-container{
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap:20px;
-   width: 100%;
-    max-width: 600px;
-    
-}
-
-.country-box{
-  /* width: 190px; */
-  height: 100%;
-  border-radius:25px;
-  /* border: 1px solid #f0e9e9; */
-  box-sizing: border-box;
-  position: relative;
-  z-index:5;
-  display: flex;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 18px;
-    backdrop-filter: blur(8px);
-    transition: 0.3s ease;
-}
-.country-container{
-  position: relative;
-  z-index: 5;
-  margin-left:55%;
-  margin-top: 14%;
-}
-.country-box img{
-  width:50px ;
-  height:100% ;
-  /* border-radius: 4px; */
-   border-radius: 10px 0 0 10px;
-  object-fit: contain;
-  margin-left:5px;
-}
-.divider{
-  width:1px;
-  height: 60px;
-  /* display: ; */
-  background-color: #ffffff;
-}
-.info{
-   color: #ffffff;
-   padding-left: 20px;
-}
-.info h2{
-   font-size: 29px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-}
-.info p{
-  letter-spacing: 2px;
- font-weight: 500;
-}
-
-/* media querry  */
-/* ==========================================================
-   DESKTOP FIXES (media query se UPAR rakho)
-   ========================================================== */
 .hour-hand {
   width: 7px;
   height: 100px;
@@ -391,23 +260,34 @@ top: 20px;
   margin-left: -3.5px;
 }
 
-.navbar {
-  position: relative;
-  z-index: 5;
+.minute-hand {
+  width: 5px;
+  height: 145px;
+  background: #ffffff;
+  margin-left: -2.5px;
 }
 
-#container2 {
-  height: 860px;
+.second-hand {
+  width: 2px;
+  height: 175px;
+  background: #00AEEF;
+  margin-left: -1px;
 }
 
-.analog-clock {
-  width: 410px;
-  height: 410px;
-  top: 155px;
-  left: 80px;
+.center-dot {
+  width: 17px;
+  height: 17px;
+  background: #00AEEF;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
 }
 
-/* Professional, cozy Digital Clock readout */
+/* Digital Clock readout */
 .digital-clock {
   position: absolute;
   top: 590px;
@@ -490,7 +370,6 @@ top: 20px;
 /* Bottom-left corner metadata readout (Desktop) */
 .information {
   position: absolute;
-  top: auto;
   bottom: 28px;
   left: 34px;
   width: auto;
@@ -536,8 +415,10 @@ top: 20px;
   height: 50px;
   top: 106px;
   right: 80px;
-  left: auto;
+  position: absolute;
   z-index: 15;
+  display: flex;
+  align-items: center;
   padding: 0 12px 0 16px;
   gap: 10px;
   border-radius: 14px;
@@ -573,7 +454,11 @@ top: 20px;
 }
 
 .searchbox input {
+  flex: 1;
+  height: 100%;
+  border: none;
   outline: none;
+  background: transparent;
   color: #f4f7fb;
   font-family: "Poppins", sans-serif;
   font-size: 14.5px;
@@ -603,6 +488,15 @@ top: 20px;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
+.search-clear[hidden] {
+  display: none;
+}
+
+.search-clear[hidden],
+.search-results[hidden] {
+  display: none;
+}
+
 .search-clear:hover {
   background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
@@ -613,7 +507,7 @@ top: 20px;
   top: calc(100% + 10px);
   left: 0;
   right: 0;
-  background: rgba(10, 17, 30, 0.97);
+  background: #080e1a;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;
   backdrop-filter: blur(18px);
@@ -808,20 +702,34 @@ top: 20px;
   color: rgba(210, 222, 236, 0.62);
 }
 
-/* Desktop right-side country cards positioning */
+/* Desktop right-side country cards */
 .country-container {
   position: absolute;
   top: 195px;
   right: 80px;
-  margin: 0;
-  width: min(580px, calc(100% - 560px));
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: min(580px, calc(100% - 600px));
   max-width: 600px;
 }
 
 .country-box {
-  cursor: pointer;
-  padding: 14px 12px;
+  height: 100%;
+  min-width: 0;
   min-height: 116px;
+  padding: 14px 12px;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: 0.3s ease;
 }
 
 .country-box:hover {
@@ -836,66 +744,340 @@ top: 20px;
   box-shadow: 0 8px 24px rgba(0, 174, 239, 0.18);
 }
 
-.country-box .info h2 {
+.country-box img {
+  width: 50px;
+  height: 100%;
+  border-radius: 10px 0 0 10px;
+  object-fit: contain;
+  margin-left: 5px;
+  flex-shrink: 0;
+}
+
+.divider {
+  width: 1px;
+  height: 60px;
+  background-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.info {
+  color: #ffffff;
+  padding-left: 20px;
+  min-width: 0;
+}
+
+.info h2 {
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-
-
+.info p {
+  letter-spacing: 2px;
+  font-weight: 500;
+}
 
 /* ==========================================================
-   LAPTOP / TABLET  (1000px tak)
+   SMALL LAPTOP (1001px - 1220px)
    ========================================================== */
-@media (max-width: 1000px) {
-
-  .logo { width: 300px; padding-left: 40px; }
-
-  .navbar { padding-left: 20%; }
-  .navlinks { gap: 30px; }
-
-  .hero { top: 170px; }
-  .head1, .head2 { font-size: 55px; }
-  .para1 { font-size: 22px; }
-
-  .earth-model {
-    width: 420px;
-    height: 480px;
-    top: 140px;
+@media (min-width: 1001px) and (max-width: 1220px) {
+  .head3 {
+    font-size: 56px;
+    margin-left: 40px;
+    top: 28px;
   }
 
-  .head3 { font-size: 55px; margin-left: 5%; }
-  .searchbox { left: 5%; top: 90px; }
+  .searchbox {
+    width: 380px;
+    right: 40px;
+    top: 106px;
+  }
 
-  .analog-clock { left: 40px; top: 170px; }
-  .information { left: 40px; }
+  .analog-clock {
+    width: 350px;
+    height: 350px;
+    left: 40px;
+    top: 175px;
+  }
+
+  .number {
+    font-size: 22px;
+  }
+
+  .hour-hand {
+    height: 24%;
+    width: 6px;
+    margin-left: -3px;
+  }
+
+  .minute-hand {
+    height: 35%;
+    width: 4px;
+    margin-left: -2px;
+  }
+
+  .second-hand {
+    height: 42%;
+  }
+
+  .digital-clock {
+    width: 350px;
+    left: 40px;
+    top: 555px;
+  }
+
+  .country-container {
+    right: 40px;
+    top: 195px;
+    width: calc(100% - 460px);
+    max-width: 540px;
+    gap: 16px;
+  }
+
+  .country-box {
+    padding: 12px 10px;
+  }
+
+  .country-box img {
+    width: 42px;
+  }
+
+  .info {
+    padding-left: 12px;
+  }
+
+  .info h2 {
+    font-size: 22px;
+  }
+
+  .info p {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
 }
-
-/* COUNTRY CARDS - TABLET */
-@media (max-width: 1000px) {
-
-    .country-container {
-        width: 48%;
-        max-width: 480px;
-        margin-left: 50%;
-        margin-top: 14%;
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .country-box {
-        min-height: 110px;
-    }
-
-}
-
 
 /* ==========================================================
-   MOBILE  (700px tak)
+   TABLET RESPONSIVE DESIGN (769px - 1000px)
    ========================================================== */
-@media (max-width: 700px) {
+@media (min-width: 769px) and (max-width: 1000px) {
+  #container1 {
+    min-height: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 35px;
+  }
 
-  /* ---------- CONTAINER 1 ---------- */
+  .logo {
+    position: static;
+    width: 230px;
+    padding: 0;
+    margin-top: 15px;
+  }
+
+  .navbar {
+    width: 100%;
+    height: auto;
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navlinks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 25px;
+  }
+
+  .navlinks a {
+    font-size: 14px;
+    gap: 7px;
+  }
+
+  .navlinks img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .bar {
+    display: none;
+  }
+
+  .hero {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    text-align: center;
+    padding: 55px 15px 0;
+  }
+
+  .head1,
+  .head2 {
+    font-size: 48px;
+    letter-spacing: 0;
+  }
+
+  .para1 {
+    font-size: 19px;
+    margin-top: 15px;
+  }
+
+  .under {
+    margin: 12px auto 0;
+  }
+
+  .earth-model {
+    position: relative;
+    display: block;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-width: 480px;
+    height: 420px;
+    margin: 15px auto 0;
+  }
+
+  #container2 {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 20px 50px;
+    gap: 25px;
+  }
+
+  .head3 {
+    position: relative;
+    top: 0;
+    margin: 0;
+    font-size: 55px;
+    text-align: center;
+  }
+
+  .searchbox {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 460px;
+    height: 50px;
+  }
+
+  .analog-clock {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 360px;
+    height: 360px;
+  }
+
+  .number {
+    font-size: 23px;
+  }
+
+  .hour-hand {
+    height: 24%;
+    width: 6px;
+    margin-left: -3px;
+  }
+
+  .minute-hand {
+    height: 35%;
+    width: 4px;
+    margin-left: -2px;
+  }
+
+  .second-hand {
+    height: 42%;
+  }
+
+  .digital-clock {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 380px;
+    padding: 17px 22px 15px;
+  }
+
+  .digital-hm {
+    font-size: 38px;
+  }
+
+  .information {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    text-align: center;
+    align-items: center;
+    border-left: none;
+    border-top: 1px solid rgba(0, 174, 239, 0.45);
+    border-radius: 10px;
+    background: rgba(10, 18, 34, 0.45);
+    padding: 12px 18px;
+  }
+
+  .country-container {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .country-box {
+    width: 100%;
+    height: 115px;
+    border-radius: 18px;
+  }
+
+  .country-box img {
+    width: 50px;
+    height: 60px;
+  }
+
+  .divider {
+    height: 65px;
+  }
+
+  .country-box .info {
+    padding-left: 12px;
+  }
+
+  .country-box .info h2 {
+    font-size: 22px;
+  }
+
+  .country-box .info p {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+}
+
+/* ==========================================================
+   MOBILE & HAMBURGER MENU (max-width: 768px)
+   ========================================================== */
+@media (max-width: 768px) {
   #container1 {
     min-height: auto;
     height: auto;
@@ -912,499 +1094,9 @@ top: 20px;
   }
 
   .navbar {
-    height: auto;
-    width: 100%;
-    padding: 10px;
-    justify-content: center;
-  }
-
-  .navlinks {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px 18px;
-  }
-  .navlinks a {
-    font-size: 13px;
-    gap: 6px;
-    white-space: nowrap;
-  }
-  .navlinks a img { width: 18px; height: 18px; }
-
-  .bar { display: none; }
-
-  .hero {
-    position: relative;
-    top: 0;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    padding: 20px 15px 0;
-  }
-  .head1, .head2 { font-size: 36px; letter-spacing: 0; }
-  .para1 { font-size: 15px; margin-top: 12px; }
-  .under { margin: 10px auto 0; }
-
-  .earth-model {
-    display: block;
-    position: relative;
-    top: 0;
-    right: 0;
-    left: 0;
-    width: 100%;
-    max-width: 380px;
-    height: 300px;
-    margin: 0 auto;
-  }
-
-  /* ---------- CONTAINER 2 ---------- */
-  #container2 {
-    height: auto;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 30px 15px;
-    gap: 25px;
-  }
-
-  .head3 {
-    position: static;
-    margin: 0;
-    font-size: 36px;
-    letter-spacing: 1px;
-    text-align: center;
-  }
-
-  .searchbox {
-    position: relative;
-    top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    max-width: 400px;
-    height: 50px;
-  }
-  .searchbox input { font-size: 15px; }
-
-  .analog-clock {
-    position: relative;
-    top: 0;
-    left: 0;
-    width: min(74vw, 290px);
-    height: min(74vw, 290px);
-  }
-  .number { font-size: 16px; }
-  .hour-hand   { height: 24%; width: 6px; margin-left: -3px; }
-  .minute-hand { height: 35%; width: 4px; margin-left: -2px; }
-  .second-hand { height: 42%; }
-  .center-dot  { width: 13px; height: 13px; }
-
-  .digital-clock {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: 100%;
-    max-width: 340px;
-    padding: 15px 18px 13px;
-  }
-  .digital-hm {
-    font-size: clamp(28px, 8.5vw, 38px);
-    letter-spacing: 1.5px;
-  }
-  .digital-sec { font-size: 15px; }
-  .digital-ampm { font-size: 10.5px; }
-  .digital-date { font-size: 11px; letter-spacing: 2px; }
-
-  .information {
-    position: relative;
-    top: auto;
-    bottom: auto;
-    left: auto;
-    width: 100%;
-    max-width: 340px;
-    height: auto;
-    text-align: center;
-    align-items: center;
-    border-left: none;
-    border-top: 1px solid rgba(0, 174, 239, 0.45);
-    border-radius: 10px;
-    background: rgba(10, 18, 34, 0.45);
-    padding: 12px 16px;
-  }
-  .information p { font-size: 13px; }
-  .information span { font-size: 13px; }
-}
-/* COUNTRY CARDS - MOBILE */
-@media (max-width: 700px) {
-
-    .country-container {
-        position: relative;
-        top: auto;
-        right: auto;
-        width: 100%;
-        max-width: 400px;
-        margin: 0;
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .country-box {
-        width: 100%;
-        min-height: 110px;
-    }
-
-    .country-box img {
-        width: 55px;
-        height: 55px;
-    }
-
-    .divider {
-        height: 65px;
-    }
-
-    .info {
-        padding-left: 12px;
-    }
-
-    .info h2 {
-        font-size: 24px;
-    }
-
-    .info p {
-        font-size: 13px;
-        letter-spacing: 1.5px;
-    }
-
-}
-
-
-/* ==========================================================
-   CHHOTE PHONE  (400px tak, iPhone SE etc.)
-   ========================================================== */
-@media (max-width: 400px) {
-  .logo { width: 130px; }
-  .navlinks { gap: 10px 14px; }
-  .navlinks a { font-size: 12px; }
-  .head1, .head2 { font-size: 30px; }
-  .para1 { font-size: 13px; }
-  .earth-model { height: 260px; }
-  .head3 { font-size: 28px; }
-  .number { font-size: 14px; }
-  .digital-clock { padding: 13px 14px 11px; }
-  .digital-hm { font-size: 28px; letter-spacing: 1px; }
-  .digital-sec { font-size: 14px; }
-  .digital-date { font-size: 10.5px; letter-spacing: 1.6px; }
-}
-/* COUNTRY CARDS - SMALL MOBILE */
-@media (max-width: 400px) {
-
-    .country-container {
-        width: 100%;
-        gap: 12px;
-    }
-
-    .country-box {
-        min-height: 95px;
-        border-radius: 15px;
-    }
-
-    .country-box img {
-        width: 45px;
-        height: 45px;
-    }
-
-    .divider {
-        height: 55px;
-    }
-
-    .info h2 {
-        font-size: 21px;
-    }
-
-    .info p {
-        font-size: 11px;
-        letter-spacing: 1px;
-    }
-
-}
- /* ==========================================
-   TABLET RESPONSIVE DESIGN
-   701px - 1000px
-========================================== */
-
-@media (min-width: 701px) and (max-width: 1000px) {
-
-    /* ==================================
-       CONTAINER 1 - HOMEPAGE
-    ================================== */
-
-    #container1 {
-        min-height: auto;
-        height: auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding-bottom: 35px;
-    }
-
-    /* Logo */
-
-    .logo {
-        position: static;
-        width: 230px;
-        padding: 0;
-        margin-top: 15px;
-    }
-
-    /* Navbar */
-
-    .navbar {
-        width: 100%;
-        height: auto;
-        padding: 15px 10px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .navlinks {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 20px 25px;
-    }
-
-    .navlinks a {
-        font-size: 14px;
-        gap: 7px;
-        white-space: nowrap;
-    }
-
-    .navlinks img {
-        width: 20px;
-        height: 20px;
-    }
-
-    .bar {
-        display: none;
-    }
-
-    /* Hero Section */
-
-    .hero {
-        position: relative;
-        top: 0;
-        left: 0;
-        width: 100%;
-        text-align: center;
-        padding: 55px 15px 0;
-    }
-
-    .head1,
-    .head2 {
-        font-size: 48px;
-        letter-spacing: 0;
-    }
-
-    .para1 {
-        font-size: 19px;
-        margin-top: 15px;
-    }
-
-    .under {
-        margin: 12px auto 0;
-    }
-
-    /* Earth Model */
-
-    .earth-model {
-        position: relative;
-        display: block;
-
-        top: 0;
-        right: 0;
-        left: 0;
-
-        width: 100%;
-        max-width: 480px;
-        height: 420px;
-
-        margin: 15px auto 0;
-    }
-
-
-    /* ==================================
-       CONTAINER 2 - WORLD CLOCK
-    ================================== */
-
-    #container2 {
-        width: 100%;
-        height: auto;
-        min-height: 0;
-
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-
-        padding: 35px 20px 50px;
-        gap: 25px;
-    }
-
-    /* Heading */
-
-    .head3 {
-        position: relative;
-        top: 0;
-        margin: 0;
-        font-size: 55px;
-        text-align: center;
-    }
-
-    /* Search Bar */
-
-    .searchbox {
-        position: relative;
-
-        top: 0;
-        left: 0;
-        right: 0;
-
-        width: 100%;
-        max-width: 460px;
-        height: 50px;
-    }
-
-    /* Analog Clock */
-
-    .analog-clock {
-        position: relative;
-
-        top: 0;
-        left: 0;
-
-        width: 360px;
-        height: 360px;
-    }
-
-    .number {
-        font-size: 23px;
-    }
-
-    .hour-hand {
-        height: 24%;
-        width: 6px;
-        margin-left: -3px;
-    }
-
-    .minute-hand {
-        height: 35%;
-        width: 4px;
-        margin-left: -2px;
-    }
-
-    .second-hand {
-        height: 42%;
-    }
-
-    /* Digital Clock */
-
-    .digital-clock {
-        position: relative;
-        top: auto;
-        left: auto;
-        width: 100%;
-        max-width: 380px;
-        padding: 17px 22px 15px;
-    }
-
-    .digital-hm {
-        font-size: 38px;
-    }
-
-    /* Country Information */
-
-    .information {
-        position: relative;
-        top: auto;
-        bottom: auto;
-        left: auto;
-
-        width: 100%;
-        max-width: 420px;
-        height: auto;
-
-        text-align: center;
-        align-items: center;
-        border-left: none;
-        border-top: 1px solid rgba(0, 174, 239, 0.45);
-        border-radius: 10px;
-        background: rgba(10, 18, 34, 0.45);
-        padding: 12px 18px;
-    }
-
-    /* Country Cards */
-
-    .country-container {
-        position: relative;
-        top: auto;
-        right: auto;
-
-        width: 100%;
-        max-width: 650px;
-
-        margin: 0 auto;
-
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-    }
-
-    .country-box {
-        width: 100%;
-        height: 115px;
-        min-width: 0;
-        border-radius: 18px;
-    }
-
-    .country-box img {
-        width: 50px;
-        height: 60px;
-        flex-shrink: 0;
-    }
-
-    .divider {
-        height: 65px;
-        flex-shrink: 0;
-    }
-
-    .country-box .info {
-        padding-left: 12px;
-        min-width: 0;
-    }
-
-    .country-box .info h2 {
-        font-size: 22px;
-    }
-
-    .country-box .info p {
-        font-size: 11px;
-        letter-spacing: 1px;
-    }
-
-}
-
-/* Hamburger button - hidden on desktop */
-.hamburger-btn {
-  display: none;
-}
-
-/* Mobile-only hamburger menu (max-width: 768px) */
-@media (max-width: 768px) {
-  .navbar {
     position: relative;
     z-index: 1000;
+    width: 100%;
     height: 0;
     min-height: 0;
     padding: 0;
@@ -1487,12 +1179,283 @@ top: 20px;
   .navlinks.open a:active {
     background: rgba(0, 174, 239, 0.16);
     color: #00AEEF;
-    filter: none;
   }
 
   .navlinks.open a img {
     width: 20px;
     height: 20px;
+  }
+
+  .bar {
+    display: none;
+  }
+
+  .hero {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    text-align: center;
+    padding: 20px 15px 0;
+  }
+
+  .head1,
+  .head2 {
+    font-size: 36px;
+    letter-spacing: 0;
+  }
+
+  .para1 {
+    font-size: 15px;
+    margin-top: 12px;
+  }
+
+  .under {
+    margin: 10px auto 0;
+  }
+
+  .earth-model {
+    display: block;
+    position: relative;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-width: 380px;
+    height: 300px;
+    margin: 0 auto;
+  }
+
+  #container2 {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 15px;
+    gap: 25px;
+  }
+
+  .head3 {
+    position: static;
+    margin: 0;
+    font-size: 36px;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  .searchbox {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 400px;
+    height: 50px;
+  }
+
+  .searchbox input {
+    font-size: 15px;
+  }
+
+  .analog-clock {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: min(74vw, 290px);
+    height: min(74vw, 290px);
+  }
+
+  .number {
+    font-size: 16px;
+  }
+
+  .hour-hand {
+    height: 24%;
+    width: 6px;
+    margin-left: -3px;
+  }
+
+  .minute-hand {
+    height: 35%;
+    width: 4px;
+    margin-left: -2px;
+  }
+
+  .second-hand {
+    height: 42%;
+  }
+
+  .center-dot {
+    width: 13px;
+    height: 13px;
+  }
+
+  .digital-clock {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 340px;
+    padding: 15px 18px 13px;
+  }
+
+  .digital-hm {
+    font-size: clamp(28px, 8.5vw, 38px);
+    letter-spacing: 1.5px;
+  }
+
+  .digital-sec {
+    font-size: 15px;
+  }
+
+  .digital-ampm {
+    font-size: 10.5px;
+  }
+
+  .digital-date {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .information {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    text-align: center;
+    align-items: center;
+    border-left: none;
+    border-top: 1px solid rgba(0, 174, 239, 0.45);
+    border-radius: 10px;
+    background: rgba(10, 18, 34, 0.45);
+    padding: 12px 16px;
+  }
+
+  .information p {
+    font-size: 13px;
+  }
+
+  .information span {
+    font-size: 13px;
+  }
+
+  .country-container {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: 400px;
+    margin: 0;
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .country-box {
+    width: 100%;
+    min-height: 110px;
+  }
+
+  .country-box img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .divider {
+    height: 65px;
+  }
+
+  .info {
+    padding-left: 12px;
+  }
+
+  .info h2 {
+    font-size: 24px;
+  }
+
+  .info p {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* ==========================================================
+   SMALL MOBILE (max-width: 400px)
+   ========================================================== */
+@media (max-width: 400px) {
+  .logo {
+    width: 130px;
+  }
+
+  .head1,
+  .head2 {
+    font-size: 30px;
+  }
+
+  .para1 {
+    font-size: 13px;
+  }
+
+  .earth-model {
+    height: 260px;
+  }
+
+  .head3 {
+    font-size: 28px;
+  }
+
+  .number {
+    font-size: 14px;
+  }
+
+  .digital-clock {
+    padding: 13px 14px 11px;
+  }
+
+  .digital-hm {
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+
+  .digital-sec {
+    font-size: 14px;
+  }
+
+  .digital-date {
+    font-size: 10.5px;
+    letter-spacing: 1.6px;
+  }
+
+  .country-container {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .country-box {
+    min-height: 95px;
+    border-radius: 15px;
+  }
+
+  .country-box img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .divider {
+    height: 55px;
+  }
+
+  .info h2 {
+    font-size: 21px;
+  }
+
+  .info p {
+    font-size: 11px;
+    letter-spacing: 1px;
   }
 }
 
@@ -1599,10 +1562,6 @@ top: 20px;
 
 .countries-searchbox input::placeholder {
   color: rgba(210, 222, 236, 0.48);
-}
-
-.countries-searchbox .search-clear[hidden] {
-  display: none;
 }
 
 .countries-count {
@@ -1816,5 +1775,227 @@ top: 20px;
   .all-countries-grid {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+}
+
+/* ==========================================================
+   ABOUT SECTION (Dark / Neon-Blue Theme)
+   ========================================================== */
+.about-section {
+  position: relative;
+  width: 100%;
+  padding: 76px 48px 92px;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(0, 174, 239, 0.14), transparent 42%),
+    radial-gradient(circle at 14% 86%, rgba(0, 120, 215, 0.12), transparent 44%),
+    linear-gradient(180deg, #02050d 0%, #050c1a 55%, #000000 100%);
+  border-top: 1px solid rgba(0, 174, 239, 0.22);
+  color: #f4f7fb;
+}
+
+.about-inner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.about-header {
+  max-width: 720px;
+}
+
+.about-heading {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.about-heading .h1 {
+  color: #00AEEF;
+}
+
+.about-under {
+  width: 78px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #00AEEF 0%, rgba(255, 255, 255, 0.85) 100%);
+}
+
+.about-intro {
+  margin-top: 16px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: rgba(210, 222, 236, 0.78);
+}
+
+.about-features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.about-feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 20px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(
+    180deg,
+    rgba(14, 24, 42, 0.72) 0%,
+    rgba(7, 13, 25, 0.86) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.about-feature-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 174, 239, 0.65);
+  background: linear-gradient(
+    180deg,
+    rgba(18, 34, 62, 0.84) 0%,
+    rgba(8, 17, 34, 0.92) 100%
+  );
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(0, 174, 239, 0.16);
+}
+
+.about-feature-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00AEEF;
+  background: rgba(0, 174, 239, 0.14);
+  border: 1px solid rgba(0, 174, 239, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.about-feature-title {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+.about-feature-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(210, 222, 236, 0.72);
+}
+
+.about-meta-card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 22px 26px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 174, 239, 0.24);
+  background: linear-gradient(
+    180deg,
+    rgba(12, 22, 40, 0.78) 0%,
+    rgba(6, 12, 24, 0.9) 100%
+  );
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.about-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding-left: 14px;
+  border-left: 2px solid rgba(0, 174, 239, 0.55);
+}
+
+.about-meta-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #6bc6eb;
+}
+
+.about-meta-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #f4f7fb;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.about-link {
+  color: #00AEEF;
+  text-decoration: none;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.about-link:hover,
+.about-link:focus-visible {
+  color: #7cd4f5;
+  text-decoration: underline;
+  text-shadow: 0 0 12px rgba(0, 174, 239, 0.38);
+  outline: none;
+}
+
+@media (max-width: 900px) {
+  .about-section {
+    padding: 58px 24px 72px;
+  }
+
+  .about-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .about-meta-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 72px 16px 64px;
+  }
+
+  .about-inner {
+    gap: 26px;
+  }
+
+  .about-intro {
+    font-size: 14.5px;
+  }
+
+  .about-features-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .about-feature-card {
+    padding: 18px;
+  }
+
+  .about-meta-card {
+    padding: 18px;
+    gap: 14px;
   }
 }
