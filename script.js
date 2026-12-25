@@ -1,53 +1,112 @@
-// Horixa — Live World Clock Script
+// Horixa — Live World Clock Script (with all Gulf & Asian countries)
 
 const CITIES = [
-  { city: "New Delhi", country: "India", tz: "Asia/Kolkata", keys: "india delhi mumbai kolkata bangalore chennai hyderabad ist" },
-  { city: "Mumbai", country: "India", tz: "Asia/Kolkata", keys: "india bombay maharashtra" },
-  { city: "Bengaluru", country: "India", tz: "Asia/Kolkata", keys: "india bangalore karnataka" },
-  { city: "Kolkata", country: "India", tz: "Asia/Kolkata", keys: "india calcutta west bengal" },
-  { city: "Tokyo", country: "Japan", tz: "Asia/Tokyo", keys: "japan osaka kyoto jst" },
-  { city: "London", country: "United Kingdom", tz: "Europe/London", keys: "uk britain england great britain gmt bst" },
-  { city: "New York", country: "United States", tz: "America/New_York", keys: "usa us america nyc est edt washington miami" },
-  { city: "Los Angeles", country: "United States", tz: "America/Los_Angeles", keys: "usa us america la california pst pdt san francisco" },
-  { city: "Chicago", country: "United States", tz: "America/Chicago", keys: "usa us america cst cdt texas houston dallas" },
-  { city: "Riyadh", country: "Saudi Arabia", tz: "Asia/Riyadh", keys: "saudi ksa jeddah makkah mecca madinah ast" },
-  { city: "Dubai", country: "UAE", tz: "Asia/Dubai", keys: "uae united arab emirates abu dhabi sharjah gst" },
-  { city: "Abu Dhabi", country: "UAE", tz: "Asia/Dubai", keys: "uae united arab emirates" },
-  { city: "Karachi", country: "Pakistan", tz: "Asia/Karachi", keys: "pakistan lahore islamabad pkt" },
-  { city: "Dhaka", country: "Bangladesh", tz: "Asia/Dhaka", keys: "bangladesh bst" },
-  { city: "Singapore", country: "Singapore", tz: "Asia/Singapore", keys: "singapore sgt" },
-  { city: "Kuala Lumpur", country: "Malaysia", tz: "Asia/Kuala_Lumpur", keys: "malaysia kl myt" },
-  { city: "Bangkok", country: "Thailand", tz: "Asia/Bangkok", keys: "thailand ict" },
-  { city: "Jakarta", country: "Indonesia", tz: "Asia/Jakarta", keys: "indonesia wib" },
-  { city: "Seoul", country: "South Korea", tz: "Asia/Seoul", keys: "korea south korea kst" },
-  { city: "Beijing", country: "China", tz: "Asia/Shanghai", keys: "china shanghai cst" },
-  { city: "Hong Kong", country: "Hong Kong", tz: "Asia/Hong_Kong", keys: "hong kong hkt" },
-  { city: "Manila", country: "Philippines", tz: "Asia/Manila", keys: "philippines pht" },
-  { city: "Doha", country: "Qatar", tz: "Asia/Qatar", keys: "qatar ast" },
-  { city: "Kuwait City", country: "Kuwait", tz: "Asia/Kuwait", keys: "kuwait ast" },
-  { city: "Muscat", country: "Oman", tz: "Asia/Muscat", keys: "oman gst" },
-  { city: "Istanbul", country: "Turkey", tz: "Europe/Istanbul", keys: "turkey turkiye trt ankara" },
-  { city: "Paris", country: "France", tz: "Europe/Paris", keys: "france cet cest" },
-  { city: "Berlin", country: "Germany", tz: "Europe/Berlin", keys: "germany munich frankfurt cet cest" },
-  { city: "Madrid", country: "Spain", tz: "Europe/Madrid", keys: "spain barcelona cet cest" },
-  { city: "Rome", country: "Italy", tz: "Europe/Rome", keys: "italy milan cet cest" },
-  { city: "Amsterdam", country: "Netherlands", tz: "Europe/Amsterdam", keys: "netherlands holland cet cest" },
-  { city: "Zurich", country: "Switzerland", tz: "Europe/Zurich", keys: "switzerland geneva cet cest" },
-  { city: "Moscow", country: "Russia", tz: "Europe/Moscow", keys: "russia msk" },
-  { city: "Cairo", country: "Egypt", tz: "Africa/Cairo", keys: "egypt eet" },
-  { city: "Johannesburg", country: "South Africa", tz: "Africa/Johannesburg", keys: "south africa cape town sast" },
-  { city: "Lagos", country: "Nigeria", tz: "Africa/Lagos", keys: "nigeria wat" },
-  { city: "Nairobi", country: "Kenya", tz: "Africa/Nairobi", keys: "kenya eat" },
-  { city: "Toronto", country: "Canada", tz: "America/Toronto", keys: "canada montreal ottawa est edt" },
-  { city: "Vancouver", country: "Canada", tz: "America/Vancouver", keys: "canada pst pdt" },
-  { city: "Mexico City", country: "Mexico", tz: "America/Mexico_City", keys: "mexico cst" },
-  { city: "Sao Paulo", country: "Brazil", tz: "America/Sao_Paulo", keys: "brazil rio brt" },
-  { city: "Buenos Aires", country: "Argentina", tz: "America/Argentina/Buenos_Aires", keys: "argentina art" },
-  { city: "Sydney", country: "Australia", tz: "Australia/Sydney", keys: "australia melbourne aedt aest" },
-  { city: "Perth", country: "Australia", tz: "Australia/Perth", keys: "australia awst" },
-  { city: "Auckland", country: "New Zealand", tz: "Pacific/Auckland", keys: "new zealand nzdt nzst" },
-  { city: "Kathmandu", country: "Nepal", tz: "Asia/Kathmandu", keys: "nepal npt" },
-  { city: "Colombo", country: "Sri Lanka", tz: "Asia/Colombo", keys: "sri lanka" },
+  // ===== GULF (GCC) COUNTRIES =====
+  { city: "Riyadh", country: "Saudi Arabia", tz: "Asia/Riyadh", code: "sa", region: "Gulf", keys: "gulf gcc middle east arabia ksa saudi jeddah makkah mecca madinah dammam khobar ast" },
+  { city: "Jeddah", country: "Saudi Arabia", tz: "Asia/Riyadh", code: "sa", region: "Gulf", keys: "gulf gcc saudi arabia ksa makkah mecca" },
+  { city: "Dubai", country: "UAE", tz: "Asia/Dubai", code: "ae", region: "Gulf", keys: "gulf gcc middle east united arab emirates sharjah ajman gst" },
+  { city: "Abu Dhabi", country: "UAE", tz: "Asia/Dubai", code: "ae", region: "Gulf", keys: "gulf gcc united arab emirates uae" },
+  { city: "Doha", country: "Qatar", tz: "Asia/Qatar", code: "qa", region: "Gulf", keys: "gulf gcc middle east qatar lusail al wakrah ast" },
+  { city: "Kuwait City", country: "Kuwait", tz: "Asia/Kuwait", code: "kw", region: "Gulf", keys: "gulf gcc middle east kuwait ast" },
+  { city: "Manama", country: "Bahrain", tz: "Asia/Bahrain", code: "bh", region: "Gulf", keys: "gulf gcc middle east bahrain muharraq ast" },
+  { city: "Muscat", country: "Oman", tz: "Asia/Muscat", code: "om", region: "Gulf", keys: "gulf gcc middle east oman salalah gst" },
+
+  // ===== WEST ASIA / MIDDLE EAST =====
+  { city: "Sana'a", country: "Yemen", tz: "Asia/Aden", code: "ye", region: "West Asia", keys: "gulf middle east arabia yemen aden sanaa" },
+  { city: "Baghdad", country: "Iraq", tz: "Asia/Baghdad", code: "iq", region: "West Asia", keys: "gulf middle east iraq basra erbil najaf karbala" },
+  { city: "Tehran", country: "Iran", tz: "Asia/Tehran", code: "ir", region: "West Asia", keys: "gulf middle east iran mashhad isfahan shiraz" },
+  { city: "Amman", country: "Jordan", tz: "Asia/Amman", code: "jo", region: "West Asia", keys: "middle east jordan levant" },
+  { city: "Beirut", country: "Lebanon", tz: "Asia/Beirut", code: "lb", region: "West Asia", keys: "middle east lebanon levant" },
+  { city: "Damascus", country: "Syria", tz: "Asia/Damascus", code: "sy", region: "West Asia", keys: "middle east syria aleppo levant" },
+  { city: "Gaza", country: "Palestine", tz: "Asia/Gaza", code: "ps", region: "West Asia", keys: "middle east palestine ramallah jerusalem levant" },
+  { city: "Jerusalem", country: "Israel", tz: "Asia/Jerusalem", code: "il", region: "West Asia", keys: "middle east israel tel aviv haifa" },
+  { city: "Istanbul", country: "Turkey", tz: "Europe/Istanbul", code: "tr", region: "West Asia", keys: "middle east turkey turkiye ankara izmir trt" },
+  { city: "Nicosia", country: "Cyprus", tz: "Asia/Nicosia", code: "cy", region: "West Asia", keys: "middle east cyprus limassol" },
+  { city: "Tbilisi", country: "Georgia", tz: "Asia/Tbilisi", code: "ge", region: "West Asia", keys: "caucasus georgia batumi" },
+  { city: "Yerevan", country: "Armenia", tz: "Asia/Yerevan", code: "am", region: "West Asia", keys: "caucasus armenia" },
+  { city: "Baku", country: "Azerbaijan", tz: "Asia/Baku", code: "az", region: "West Asia", keys: "caucasus azerbaijan" },
+
+  // ===== SOUTH ASIA =====
+  { city: "New Delhi", country: "India", tz: "Asia/Kolkata", code: "in", region: "South Asia", keys: "south asia india delhi ncr lucknow jaipur ahmedabad pune chennai hyderabad ist" },
+  { city: "Mumbai", country: "India", tz: "Asia/Kolkata", code: "in", region: "South Asia", keys: "south asia india bombay maharashtra surat" },
+  { city: "Bengaluru", country: "India", tz: "Asia/Kolkata", code: "in", region: "South Asia", keys: "south asia india bangalore karnataka mysore" },
+  { city: "Kolkata", country: "India", tz: "Asia/Kolkata", code: "in", region: "South Asia", keys: "south asia india calcutta west bengal" },
+  { city: "Karachi", country: "Pakistan", tz: "Asia/Karachi", code: "pk", region: "South Asia", keys: "south asia pakistan lahore islamabad rawalpindi peshawar multan pkt" },
+  { city: "Islamabad", country: "Pakistan", tz: "Asia/Karachi", code: "pk", region: "South Asia", keys: "south asia pakistan rawalpindi lahore" },
+  { city: "Dhaka", country: "Bangladesh", tz: "Asia/Dhaka", code: "bd", region: "South Asia", keys: "south asia bangladesh chittagong sylhet" },
+  { city: "Colombo", country: "Sri Lanka", tz: "Asia/Colombo", code: "lk", region: "South Asia", keys: "south asia sri lanka kandy" },
+  { city: "Kathmandu", country: "Nepal", tz: "Asia/Kathmandu", code: "np", region: "South Asia", keys: "south asia nepal pokhara npt" },
+  { city: "Thimphu", country: "Bhutan", tz: "Asia/Thimphu", code: "bt", region: "South Asia", keys: "south asia bhutan paro" },
+  { city: "Male", country: "Maldives", tz: "Indian/Maldives", code: "mv", region: "South Asia", keys: "south asia maldives" },
+  { city: "Kabul", country: "Afghanistan", tz: "Asia/Kabul", code: "af", region: "South Asia", keys: "south asia afghanistan herat kandahar" },
+
+  // ===== CENTRAL ASIA =====
+  { city: "Almaty", country: "Kazakhstan", tz: "Asia/Almaty", code: "kz", region: "Central Asia", keys: "central asia kazakhstan astana nur-sultan" },
+  { city: "Tashkent", country: "Uzbekistan", tz: "Asia/Tashkent", code: "uz", region: "Central Asia", keys: "central asia uzbekistan samarkand bukhara" },
+  { city: "Ashgabat", country: "Turkmenistan", tz: "Asia/Ashgabat", code: "tm", region: "Central Asia", keys: "central asia turkmenistan" },
+  { city: "Bishkek", country: "Kyrgyzstan", tz: "Asia/Bishkek", code: "kg", region: "Central Asia", keys: "central asia kyrgyzstan" },
+  { city: "Dushanbe", country: "Tajikistan", tz: "Asia/Dushanbe", code: "tj", region: "Central Asia", keys: "central asia tajikistan" },
+
+  // ===== EAST ASIA =====
+  { city: "Beijing", country: "China", tz: "Asia/Shanghai", code: "cn", region: "East Asia", keys: "east asia china shanghai guangzhou shenzhen chengdu" },
+  { city: "Shanghai", country: "China", tz: "Asia/Shanghai", code: "cn", region: "East Asia", keys: "east asia china beijing" },
+  { city: "Tokyo", country: "Japan", tz: "Asia/Tokyo", code: "jp", region: "East Asia", keys: "east asia japan osaka kyoto yokohama sapporo jst" },
+  { city: "Seoul", country: "South Korea", tz: "Asia/Seoul", code: "kr", region: "East Asia", keys: "east asia korea south korea busan incheon kst" },
+  { city: "Pyongyang", country: "North Korea", tz: "Asia/Pyongyang", code: "kp", region: "East Asia", keys: "east asia north korea" },
+  { city: "Ulaanbaatar", country: "Mongolia", tz: "Asia/Ulaanbaatar", code: "mn", region: "East Asia", keys: "east asia mongolia" },
+  { city: "Taipei", country: "Taiwan", tz: "Asia/Taipei", code: "tw", region: "East Asia", keys: "east asia taiwan kaohsiung" },
+  { city: "Hong Kong", country: "Hong Kong", tz: "Asia/Hong_Kong", code: "hk", region: "East Asia", keys: "east asia hong kong hkt" },
+  { city: "Macau", country: "Macau", tz: "Asia/Macau", code: "mo", region: "East Asia", keys: "east asia macau macao" },
+
+  // ===== SOUTHEAST ASIA =====
+  { city: "Singapore", country: "Singapore", tz: "Asia/Singapore", code: "sg", region: "SE Asia", keys: "southeast asia se asia singapore sgt" },
+  { city: "Kuala Lumpur", country: "Malaysia", tz: "Asia/Kuala_Lumpur", code: "my", region: "SE Asia", keys: "southeast asia se asia malaysia kl penang johor myt" },
+  { city: "Jakarta", country: "Indonesia", tz: "Asia/Jakarta", code: "id", region: "SE Asia", keys: "southeast asia se asia indonesia surabaya bandung wib" },
+  { city: "Denpasar (Bali)", country: "Indonesia", tz: "Asia/Makassar", code: "id", region: "SE Asia", keys: "southeast asia se asia indonesia bali makassar wita" },
+  { city: "Bangkok", country: "Thailand", tz: "Asia/Bangkok", code: "th", region: "SE Asia", keys: "southeast asia se asia thailand phuket chiang mai ict" },
+  { city: "Ho Chi Minh City", country: "Vietnam", tz: "Asia/Ho_Chi_Minh", code: "vn", region: "SE Asia", keys: "southeast asia se asia vietnam hanoi saigon da nang" },
+  { city: "Manila", country: "Philippines", tz: "Asia/Manila", code: "ph", region: "SE Asia", keys: "southeast asia se asia philippines cebu davao pht" },
+  { city: "Yangon", country: "Myanmar", tz: "Asia/Yangon", code: "mm", region: "SE Asia", keys: "southeast asia se asia myanmar burma mandalay" },
+  { city: "Phnom Penh", country: "Cambodia", tz: "Asia/Phnom_Penh", code: "kh", region: "SE Asia", keys: "southeast asia se asia cambodia siem reap" },
+  { city: "Vientiane", country: "Laos", tz: "Asia/Vientiane", code: "la", region: "SE Asia", keys: "southeast asia se asia laos" },
+  { city: "Bandar Seri Begawan", country: "Brunei", tz: "Asia/Brunei", code: "bn", region: "SE Asia", keys: "southeast asia se asia brunei" },
+  { city: "Dili", country: "Timor-Leste", tz: "Asia/Dili", code: "tl", region: "SE Asia", keys: "southeast asia se asia timor leste east timor" },
+
+  // ===== POPULAR GLOBAL CITIES =====
+  { city: "London", country: "United Kingdom", tz: "Europe/London", code: "gb", region: "Europe", keys: "uk britain england great britain gmt bst" },
+  { city: "Paris", country: "France", tz: "Europe/Paris", code: "fr", region: "Europe", keys: "france cet cest" },
+  { city: "Berlin", country: "Germany", tz: "Europe/Berlin", code: "de", region: "Europe", keys: "germany munich frankfurt cet cest" },
+  { city: "Madrid", country: "Spain", tz: "Europe/Madrid", code: "es", region: "Europe", keys: "spain barcelona cet cest" },
+  { city: "Rome", country: "Italy", tz: "Europe/Rome", code: "it", region: "Europe", keys: "italy milan cet cest" },
+  { city: "Amsterdam", country: "Netherlands", tz: "Europe/Amsterdam", code: "nl", region: "Europe", keys: "netherlands holland cet cest" },
+  { city: "Zurich", country: "Switzerland", tz: "Europe/Zurich", code: "ch", region: "Europe", keys: "switzerland geneva cet cest" },
+  { city: "Moscow", country: "Russia", tz: "Europe/Moscow", code: "ru", region: "Europe", keys: "russia msk" },
+  { city: "New York", country: "United States", tz: "America/New_York", code: "us", region: "Americas", keys: "usa us america nyc est edt washington miami" },
+  { city: "Los Angeles", country: "United States", tz: "America/Los_Angeles", code: "us", region: "Americas", keys: "usa us america la california pst pdt san francisco" },
+  { city: "Chicago", country: "United States", tz: "America/Chicago", code: "us", region: "Americas", keys: "usa us america cst cdt texas houston dallas" },
+  { city: "Toronto", country: "Canada", tz: "America/Toronto", code: "ca", region: "Americas", keys: "canada montreal ottawa est edt" },
+  { city: "Vancouver", country: "Canada", tz: "America/Vancouver", code: "ca", region: "Americas", keys: "canada pst pdt" },
+  { city: "Mexico City", country: "Mexico", tz: "America/Mexico_City", code: "mx", region: "Americas", keys: "mexico cst" },
+  { city: "Sao Paulo", country: "Brazil", tz: "America/Sao_Paulo", code: "br", region: "Americas", keys: "brazil rio brt" },
+  { city: "Buenos Aires", country: "Argentina", tz: "America/Argentina/Buenos_Aires", code: "ar", region: "Americas", keys: "argentina art" },
+  { city: "Cairo", country: "Egypt", tz: "Africa/Cairo", code: "eg", region: "Africa", keys: "africa middle east egypt eet" },
+  { city: "Johannesburg", country: "South Africa", tz: "Africa/Johannesburg", code: "za", region: "Africa", keys: "africa south africa cape town sast" },
+  { city: "Lagos", country: "Nigeria", tz: "Africa/Lagos", code: "ng", region: "Africa", keys: "africa nigeria wat" },
+  { city: "Nairobi", country: "Kenya", tz: "Africa/Nairobi", code: "ke", region: "Africa", keys: "africa kenya eat" },
+  { city: "Sydney", country: "Australia", tz: "Australia/Sydney", code: "au", region: "Oceania", keys: "australia melbourne aedt aest" },
+  { city: "Perth", country: "Australia", tz: "Australia/Perth", code: "au", region: "Oceania", keys: "australia awst" },
+  { city: "Auckland", country: "New Zealand", tz: "Pacific/Auckland", code: "nz", region: "Oceania", keys: "new zealand nzdt nzst" },
+];
+
+const ASIAN_REGIONS = new Set(["Gulf", "West Asia", "South Asia", "Central Asia", "East Asia", "SE Asia"]);
+const FILTER_CHIPS = [
+  { id: "all", label: "All" },
+  { id: "Gulf", label: "Gulf" },
+  { id: "South Asia", label: "South Asia" },
+  { id: "SE Asia", label: "SE Asia" },
+  { id: "East Asia", label: "East Asia" },
+  { id: "West Asia", label: "West Asia" },
+  { id: "Central Asia", label: "Central Asia" },
 ];
 
 // DOM references
@@ -65,12 +124,24 @@ const countryEl = document.getElementById("country");
 const timezoneEl = document.getElementById("timezone");
 
 const searchInput = document.getElementById("city-search");
+const searchClear = document.getElementById("search-clear");
 const searchResults = document.getElementById("search-results");
 const countryCards = Array.from(document.querySelectorAll(".country-box"));
 
+// Search UI state
+let activeFilter = "all";
+let highlightedIndex = -1;
+let currentMatches = [];
+let dropdownOpen = false;
+
 // Detect user's local timezone on initial load
 function getInitialLocation() {
-  const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata";
+  let localTz = "Asia/Kolkata";
+  try {
+    localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata";
+  } catch {
+    localTz = "Asia/Kolkata";
+  }
   const match = CITIES.find((item) => item.tz === localTz);
   if (match) return { city: match.city, country: match.country, tz: match.tz };
 
@@ -84,8 +155,15 @@ let selectedLocation = getInitialLocation();
 
 // Extract exact hour/minute/second/period/date parts for any timezone
 function getTimeParts(date, timeZone) {
+  let safeTz = timeZone;
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: safeTz }).format(date);
+  } catch {
+    safeTz = "UTC";
+  }
+
   const formatter = new Intl.DateTimeFormat("en-US", {
-    timeZone,
+    timeZone: safeTz,
     hour12: true,
     hour: "2-digit",
     minute: "2-digit",
@@ -102,7 +180,7 @@ function getTimeParts(date, timeZone) {
   }
 
   const h24Formatter = new Intl.DateTimeFormat("en-GB", {
-    timeZone,
+    timeZone: safeTz,
     hour12: false,
     hour: "2-digit",
     minute: "2-digit",
@@ -146,12 +224,21 @@ function getUtcOffset(date, timeZone) {
   }
 }
 
-// Update active highlight on the 6 country cards
+// Update active highlight on the 6 featured country cards & Countries section cards
 function updateActiveCard() {
   countryCards.forEach((card) => {
     const isMatch = card.dataset.tz === selectedLocation.tz;
     card.classList.toggle("active", isMatch);
   });
+
+  if (typeof countriesGrid !== "undefined" && countriesGrid) {
+    countriesGrid.querySelectorAll(".all-country-card").forEach((card) => {
+      const isMatch =
+        card.dataset.tz === selectedLocation.tz &&
+        card.dataset.country === selectedLocation.country;
+      card.classList.toggle("active", isMatch);
+    });
+  }
 }
 
 // Update location metadata in the bottom-left corner
@@ -165,7 +252,22 @@ function updateLocationInfo(now) {
   updateActiveCard();
 }
 
-// Main clock render tick (Analog + Digital + 6 Country Cards)
+// Live-refresh times & dates inside an open search dropdown without losing scroll/focus
+function updateDropdownTimes(now) {
+  if (!dropdownOpen || !searchResults) return;
+  const rows = searchResults.querySelectorAll(".search-result-item");
+  rows.forEach((row) => {
+    const tz = row.dataset.tz;
+    if (!tz) return;
+    const t = getTimeParts(now, tz);
+    const timeNode = row.querySelector(".sr-time");
+    const dateNode = row.querySelector(".sr-date");
+    if (timeNode) timeNode.textContent = `${t.hour12}:${t.minute} ${t.dayPeriod}`;
+    if (dateNode) dateNode.textContent = `${t.weekday} ${t.day} ${t.month}`;
+  });
+}
+
+// Main clock render tick (Analog + Digital + 6 Country Cards + Open Search Dropdown)
 function updateAllClocks() {
   const now = new Date();
 
@@ -195,6 +297,12 @@ function updateAllClocks() {
     if (timeEl) timeEl.textContent = `${ct.hour12}:${ct.minute} ${ct.dayPeriod}`;
     if (dateEl) dateEl.textContent = `${ct.weekday} ${ct.day} ${ct.month}`;
   });
+
+  // 3. Keep open search dropdown live
+  updateDropdownTimes(now);
+
+  // 4. Keep Countries section cards live
+  updateCountriesSectionTimes(now);
 }
 
 // Switch selected location and immediately refresh clocks
@@ -223,94 +331,518 @@ countryCards.forEach((card) => {
   });
 });
 
-// Search filtering
-function findMatches(query) {
+// Toggle clear button visibility
+function syncClearButton() {
+  if (!searchClear || !searchInput) return;
+  searchClear.hidden = searchInput.value.length === 0;
+}
+
+// Filter cities by search query and active region chip
+function getFilteredCities(query, regionFilter) {
   const q = query.trim().toLowerCase();
-  if (!q) return [];
-  return CITIES.filter(
-    (item) =>
-      item.city.toLowerCase().includes(q) ||
-      item.country.toLowerCase().includes(q) ||
-      item.tz.toLowerCase().includes(q) ||
-      item.keys.toLowerCase().includes(q)
-  ).slice(0, 6);
+
+  let pool = CITIES;
+  if (regionFilter !== "all") {
+    pool = CITIES.filter((item) => item.region === regionFilter);
+  }
+
+  if (!q) {
+    // When empty on "All", prioritize Gulf & Asian countries first
+    if (regionFilter === "all") {
+      return pool.filter((item) => ASIAN_REGIONS.has(item.region));
+    }
+    return pool;
+  }
+
+  // Special region keywords
+  if (q === "asia" || q === "asian") {
+    return pool.filter((item) => ASIAN_REGIONS.has(item.region));
+  }
+  if (q === "gulf" || q === "gcc") {
+    return pool.filter((item) => item.region === "Gulf");
+  }
+
+  // Match city, country, timezone, region, or aliases
+  const scored = [];
+  for (const item of pool) {
+    const cityL = item.city.toLowerCase();
+    const countryL = item.country.toLowerCase();
+    const regionL = item.region.toLowerCase();
+    const tzL = item.tz.toLowerCase();
+    const keysL = item.keys.toLowerCase();
+
+    let score = -1;
+    if (cityL === q || countryL === q) score = 0;
+    else if (countryL.startsWith(q) || cityL.startsWith(q)) score = 1;
+    else if (cityL.includes(q) || countryL.includes(q)) score = 2;
+    else if (regionL.includes(q) || tzL.includes(q)) score = 3;
+    else if (keysL.includes(q)) score = 4;
+
+    if (score >= 0) scored.push({ item, score });
+  }
+
+  scored.sort((a, b) => a.score - b.score || a.item.country.localeCompare(b.item.country));
+  return scored.map((entry) => entry.item);
 }
 
 function hideResults() {
+  dropdownOpen = false;
+  highlightedIndex = -1;
   if (searchResults) {
     searchResults.hidden = true;
     searchResults.innerHTML = "";
   }
 }
 
-function renderResults(matches) {
+function updateHighlight() {
   if (!searchResults) return;
-  if (!searchInput.value.trim()) {
-    hideResults();
-    return;
-  }
+  const rows = searchResults.querySelectorAll(".search-result-item");
+  rows.forEach((row, idx) => {
+    const active = idx === highlightedIndex;
+    row.classList.toggle("is-highlighted", active);
+    if (active) row.scrollIntoView({ block: "nearest" });
+  });
+}
+
+function selectCity(item) {
+  setLocation(item);
+  if (searchInput) searchInput.value = `${item.city}, ${item.country}`;
+  syncClearButton();
+  hideResults();
+}
+
+function renderResults() {
+  if (!searchResults || !searchInput) return;
+
+  const query = searchInput.value;
+  currentMatches = getFilteredCities(query, activeFilter);
+  highlightedIndex = -1;
+  dropdownOpen = true;
 
   searchResults.innerHTML = "";
-  if (matches.length === 0) {
+
+  // 1. Region quick-filter chips
+  const filtersBar = document.createElement("div");
+  filtersBar.className = "search-filters";
+  FILTER_CHIPS.forEach((chip) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `search-chip${activeFilter === chip.id ? " active" : ""}`;
+    btn.textContent = chip.label;
+    btn.addEventListener("mousedown", (e) => e.preventDefault());
+    btn.addEventListener("click", () => {
+      activeFilter = chip.id;
+      renderResults();
+      searchInput.focus();
+    });
+    filtersBar.appendChild(btn);
+  });
+  searchResults.appendChild(filtersBar);
+
+  // 2. Meta header (count + label)
+  const meta = document.createElement("div");
+  meta.className = "search-meta";
+  const label = !query.trim() && activeFilter === "all"
+    ? "GULF & ASIAN COUNTRIES"
+    : activeFilter === "all"
+      ? "SEARCH RESULTS"
+      : `${activeFilter.toUpperCase()} COUNTRIES`;
+  const leftMeta = document.createElement("span");
+  leftMeta.textContent = label;
+  const rightMeta = document.createElement("span");
+  rightMeta.textContent = `${currentMatches.length}`;
+  meta.appendChild(leftMeta);
+  meta.appendChild(rightMeta);
+  searchResults.appendChild(meta);
+
+  // 3. Scrollable list with flag + city/country + live time & date
+  const list = document.createElement("div");
+  list.className = "search-list";
+
+  if (currentMatches.length === 0) {
     const empty = document.createElement("div");
     empty.className = "search-empty";
     empty.textContent = "No matching city or country found";
-    searchResults.appendChild(empty);
+    list.appendChild(empty);
   } else {
     const now = new Date();
-    matches.forEach((item) => {
+    currentMatches.forEach((item) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "search-result-item";
+      btn.role = "option";
+      btn.dataset.tz = item.tz;
 
-      const left = document.createElement("span");
-      left.textContent = `${item.city}, ${item.country}`;
+      const left = document.createElement("div");
+      left.className = "sr-left";
 
-      const right = document.createElement("span");
-      right.className = "search-result-sub";
+      const flag = document.createElement("img");
+      flag.className = "sr-flag";
+      flag.src = `https://flagcdn.com/w40/${item.code}.png`;
+      flag.alt = `${item.country} Flag`;
+      flag.loading = "lazy";
+
+      const place = document.createElement("div");
+      place.className = "sr-place";
+      const cityName = document.createElement("span");
+      cityName.className = "sr-city";
+      cityName.textContent = item.city;
+      const countryName = document.createElement("span");
+      countryName.className = "sr-country";
+      countryName.textContent = `${item.country} · ${item.region}`;
+      place.appendChild(cityName);
+      place.appendChild(countryName);
+
+      left.appendChild(flag);
+      left.appendChild(place);
+
+      const right = document.createElement("div");
+      right.className = "sr-right";
       const t = getTimeParts(now, item.tz);
-      right.textContent = `${t.hour12}:${t.minute} ${t.dayPeriod}`;
+      const timeNode = document.createElement("span");
+      timeNode.className = "sr-time";
+      timeNode.textContent = `${t.hour12}:${t.minute} ${t.dayPeriod}`;
+      const dateNode = document.createElement("span");
+      dateNode.className = "sr-date";
+      dateNode.textContent = `${t.weekday} ${t.day} ${t.month}`;
+      right.appendChild(timeNode);
+      right.appendChild(dateNode);
 
       btn.appendChild(left);
       btn.appendChild(right);
-      btn.addEventListener("click", () => {
-        setLocation(item);
-        searchInput.value = `${item.city}, ${item.country}`;
-        hideResults();
-      });
-      searchResults.appendChild(btn);
+      btn.addEventListener("click", () => selectCity(item));
+      list.appendChild(btn);
     });
   }
 
+  searchResults.appendChild(list);
   searchResults.hidden = false;
 }
 
 if (searchInput) {
+  searchInput.addEventListener("focus", () => {
+    renderResults();
+  });
+
   searchInput.addEventListener("input", () => {
-    renderResults(findMatches(searchInput.value));
+    syncClearButton();
+    renderResults();
   });
 
   searchInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      const matches = findMatches(searchInput.value);
-      if (matches.length > 0) {
-        setLocation(matches[0]);
-        searchInput.value = `${matches[0].city}, ${matches[0].country}`;
-        hideResults();
+    if (e.key === "ArrowDown") {
+      if (!dropdownOpen) renderResults();
+      if (currentMatches.length > 0) {
+        e.preventDefault();
+        highlightedIndex = (highlightedIndex + 1) % currentMatches.length;
+        updateHighlight();
+      }
+    } else if (e.key === "ArrowUp") {
+      if (dropdownOpen && currentMatches.length > 0) {
+        e.preventDefault();
+        highlightedIndex =
+          highlightedIndex <= 0 ? currentMatches.length - 1 : highlightedIndex - 1;
+        updateHighlight();
+      }
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (highlightedIndex >= 0 && currentMatches[highlightedIndex]) {
+        selectCity(currentMatches[highlightedIndex]);
+      } else if (currentMatches.length > 0) {
+        selectCity(currentMatches[0]);
       }
     } else if (e.key === "Escape") {
       hideResults();
-    }
-  });
-
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest(".searchbox")) {
-      hideResults();
+      searchInput.blur();
     }
   });
 }
 
+if (searchClear) {
+  searchClear.addEventListener("click", () => {
+    searchInput.value = "";
+    activeFilter = "all";
+    syncClearButton();
+    renderResults();
+    searchInput.focus();
+  });
+}
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".searchbox")) {
+    hideResults();
+  }
+});
+
+// Mobile hamburger menu
+const hamburgerBtn = document.querySelector(".hamburger-btn");
+const navLinks = document.getElementById("navlinks");
+
+if (hamburgerBtn && navLinks) {
+  const setMenuOpen = (isOpen) => {
+    navLinks.classList.toggle("open", isOpen);
+    hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+    hamburgerBtn.textContent = isOpen ? "✕" : "☰";
+  };
+
+  hamburgerBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = !navLinks.classList.contains("open");
+    setMenuOpen(isOpen);
+  });
+
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      setMenuOpen(false);
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (
+      navLinks.classList.contains("open") &&
+      !navLinks.contains(e.target) &&
+      !hamburgerBtn.contains(e.target)
+    ) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navLinks.classList.contains("open")) {
+      setMenuOpen(false);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 768 && navLinks.classList.contains("open")) {
+      setMenuOpen(false);
+    }
+  });
+}
+
+// ==========================================================
+// COUNTRIES SECTION (reuses CITIES + Intl.DateTimeFormat)
+// ==========================================================
+const CAPITAL_META = {
+  UAE: { capital: "Abu Dhabi", tz: "Asia/Dubai" },
+  Pakistan: { capital: "Islamabad", tz: "Asia/Karachi" },
+  Kazakhstan: { capital: "Astana", tz: "Asia/Almaty" },
+  Vietnam: { capital: "Hanoi", tz: "Asia/Ho_Chi_Minh" },
+  Myanmar: { capital: "Naypyidaw", tz: "Asia/Yangon" },
+  Turkey: { capital: "Ankara", tz: "Europe/Istanbul" },
+  Palestine: { capital: "Ramallah", tz: "Asia/Gaza" },
+  "South Africa": { capital: "Pretoria", tz: "Africa/Johannesburg" },
+  Nigeria: { capital: "Abuja", tz: "Africa/Lagos" },
+  Switzerland: { capital: "Bern", tz: "Europe/Zurich" },
+  "United States": { capital: "Washington, D.C.", tz: "America/New_York", multiTz: true },
+  Canada: { capital: "Ottawa", tz: "America/Toronto", multiTz: true },
+  Russia: { capital: "Moscow", tz: "Europe/Moscow", multiTz: true },
+  Australia: { capital: "Canberra", tz: "Australia/Sydney", multiTz: true },
+  Brazil: { capital: "Brasília", tz: "America/Sao_Paulo", multiTz: true },
+  Mexico: { capital: "Mexico City", tz: "America/Mexico_City", multiTz: true },
+  Indonesia: { capital: "Jakarta", tz: "Asia/Jakarta", multiTz: true },
+  "New Zealand": { capital: "Wellington", tz: "Pacific/Auckland", multiTz: true },
+  Spain: { capital: "Madrid", tz: "Europe/Madrid", multiTz: true },
+};
+
+function buildCountriesList() {
+  const byCountry = new Map();
+  for (const item of CITIES) {
+    if (!byCountry.has(item.country)) {
+      const meta = CAPITAL_META[item.country] || {};
+      byCountry.set(item.country, {
+        country: item.country,
+        capital: meta.capital || item.city,
+        tz: meta.tz || item.tz,
+        code: item.code,
+        region: item.region,
+        multiTz: Boolean(meta.multiTz),
+        keys: item.keys || "",
+      });
+    } else {
+      const existing = byCountry.get(item.country);
+      existing.keys += ` ${item.city} ${item.keys || ""}`;
+    }
+  }
+  return Array.from(byCountry.values()).sort((a, b) =>
+    a.country.localeCompare(b.country)
+  );
+}
+
+const COUNTRIES_LIST = buildCountriesList();
+const countriesGrid = document.getElementById("countries-grid");
+const countriesSearch = document.getElementById("countries-search");
+const countriesSearchClear = document.getElementById("countries-search-clear");
+const countriesCount = document.getElementById("countries-count");
+const countriesEmpty = document.getElementById("countries-empty");
+const countriesSection = document.getElementById("countries");
+const worldClockSection = document.getElementById("container2");
+
+function filterCountries(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return COUNTRIES_LIST;
+  return COUNTRIES_LIST.filter(
+    (item) =>
+      item.country.toLowerCase().includes(q) ||
+      item.capital.toLowerCase().includes(q) ||
+      item.region.toLowerCase().includes(q) ||
+      item.tz.toLowerCase().includes(q) ||
+      item.keys.toLowerCase().includes(q)
+  );
+}
+
+function updateCountriesSectionTimes(now) {
+  if (!countriesGrid) return;
+  countriesGrid.querySelectorAll(".all-country-card").forEach((card) => {
+    const tz = card.dataset.tz;
+    if (!tz) return;
+    const t = getTimeParts(now, tz);
+    const offset = getUtcOffset(now, tz);
+    const timeEl = card.querySelector(".acc-time");
+    const dateEl = card.querySelector(".acc-date");
+    const offsetEl = card.querySelector(".acc-offset");
+    if (timeEl) timeEl.textContent = `${t.hour12}:${t.minute}:${t.second} ${t.dayPeriod}`;
+    if (dateEl) dateEl.textContent = `${t.weekday} · ${t.day} ${t.month} ${t.year}`;
+    if (offsetEl) offsetEl.textContent = offset;
+  });
+}
+
+function renderCountriesSection() {
+  if (!countriesGrid) return;
+  const query = countriesSearch ? countriesSearch.value : "";
+  const matches = filterCountries(query);
+
+  if (countriesSearchClear) {
+    countriesSearchClear.hidden = query.length === 0;
+  }
+  if (countriesCount) {
+    countriesCount.textContent = `${matches.length} ${matches.length === 1 ? "country" : "countries"}`;
+  }
+  if (countriesEmpty) {
+    countriesEmpty.hidden = matches.length > 0;
+  }
+
+  countriesGrid.innerHTML = "";
+  const now = new Date();
+  const fragment = document.createDocumentFragment();
+
+  matches.forEach((item) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "all-country-card";
+    card.dataset.tz = item.tz;
+    card.dataset.country = item.country;
+
+    if (
+      item.tz === selectedLocation.tz &&
+      item.country === selectedLocation.country
+    ) {
+      card.classList.add("active");
+    }
+
+    const top = document.createElement("div");
+    top.className = "acc-top";
+
+    const flag = document.createElement("img");
+    flag.className = "acc-flag";
+    flag.src = `https://flagcdn.com/w80/${item.code}.png`;
+    flag.alt = `${item.country} Flag`;
+    flag.loading = "lazy";
+
+    const titles = document.createElement("div");
+    titles.className = "acc-titles";
+
+    const countryName = document.createElement("span");
+    countryName.className = "acc-country";
+    countryName.textContent = item.country;
+
+    const capitalName = document.createElement("span");
+    capitalName.className = "acc-capital";
+    capitalName.textContent = `Capital · ${item.capital}`;
+
+    titles.appendChild(countryName);
+    titles.appendChild(capitalName);
+    top.appendChild(flag);
+    top.appendChild(titles);
+    card.appendChild(top);
+
+    if (item.multiTz) {
+      const badge = document.createElement("span");
+      badge.className = "acc-multi-badge";
+      badge.textContent = "Capital time · Multiple time zones";
+      card.appendChild(badge);
+    }
+
+    const timeBlock = document.createElement("div");
+    timeBlock.className = "acc-time-block";
+
+    const t = getTimeParts(now, item.tz);
+    const timeEl = document.createElement("span");
+    timeEl.className = "acc-time";
+    timeEl.textContent = `${t.hour12}:${t.minute}:${t.second} ${t.dayPeriod}`;
+
+    const meta = document.createElement("div");
+    meta.className = "acc-meta";
+
+    const dateEl = document.createElement("span");
+    dateEl.className = "acc-date";
+    dateEl.textContent = `${t.weekday} · ${t.day} ${t.month} ${t.year}`;
+
+    const offsetEl = document.createElement("span");
+    offsetEl.className = "acc-offset";
+    offsetEl.textContent = getUtcOffset(now, item.tz);
+
+    meta.appendChild(dateEl);
+    meta.appendChild(offsetEl);
+    timeBlock.appendChild(timeEl);
+    timeBlock.appendChild(meta);
+    card.appendChild(timeBlock);
+
+    card.addEventListener("click", () => {
+      setLocation({
+        city: item.capital,
+        country: item.country,
+        tz: item.tz,
+      });
+      if (worldClockSection) {
+        worldClockSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    fragment.appendChild(card);
+  });
+
+  countriesGrid.appendChild(fragment);
+}
+
+if (countriesSearch) {
+  countriesSearch.addEventListener("input", () => {
+    renderCountriesSection();
+  });
+}
+
+if (countriesSearchClear && countriesSearch) {
+  countriesSearchClear.addEventListener("click", () => {
+    countriesSearch.value = "";
+    renderCountriesSection();
+    countriesSearch.focus();
+  });
+}
+
+// Smooth scroll for Countries nav link
+document.querySelectorAll('a[href="#countries"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    if (countriesSection) {
+      e.preventDefault();
+      countriesSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", "#countries");
+    }
+  });
+});
+
 // Start clocks immediately and update every second
+syncClearButton();
+renderCountriesSection();
 updateLocationInfo(new Date());
 updateAllClocks();
 setInterval(updateAllClocks, 1000);
